@@ -1,0 +1,29 @@
+[
+ {
+  "height": "medium",
+  "mRows": 4,
+  "dRows": 84,
+  "blocks": [
+   {
+    "m": "1/2/3/10",
+    "d": "1/10/3/18",
+    "mz": 1,
+    "dz": 1,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h2 style=\"text-align:center\">Informed Consent</h2>"
+   },
+   {
+    "m": "3/2/5/10",
+    "d": "4/9/85/19",
+    "mz": 2,
+    "dz": 2,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h3>📱 Using the ShockTalk App for Notifications</h3><p data-indent=\"1\">Thanks for choosing ShockTalk! The ShockTalk mobile app is the main way we send simple, helpful updates like:</p><p data-indent=\"2\">🔔 Appointment reminders</p><p data-indent=\"2\">💡 Provider match notifications</p><p data-indent=\"2\">🌿 Wellness check-ins and gentle nudges</p><p data-indent=\"2\">📬 In-app messages and care-related updates<br></p><h3>📱 Why ShockTalk?</h3><p data-indent=\"1\">🌎 Built for Care: The app is designed specifically for the ShockTalk experience, so notifications, updates, and care tools can live in one place.</p><p data-indent=\"1\">📲 More Private Than Social Messaging: Using the app helps reduce reliance on third-party social messaging platforms for core care communications.</p><p data-indent=\"1\">🤝 Culturally Tailored Connection: ShockTalk is designed to support meaningful, culturally grounded relationships between patients, peers, traditional healers, and providers.</p><p data-indent=\"1\">🧭 Clearer Experience: The app makes it easier to manage reminders, scheduling updates, and communication without mixing care notifications into personal social messages.</p><h3><br>🔐 Privacy and Security</h3><p data-indent=\"1\">🔒 Protected Access: Access to the ShockTalk app is protected through device-level and account-level security measures designed to help keep your information private.</p><p data-indent=\"1\">🛡️ Sensitive Health Information Stays in Secure Clinical Systems: Your most sensitive health information, including clinical documentation and records, is stored and managed through HIPAA-compliant systems and workflows used by your provider—not in notification banners or simple alert text.</p><p data-indent=\"1\">📋 Limited Notification Content: Push notifications are designed to be brief and minimal. For example, they may let you know that you have an appointment reminder, an update, or a message waiting in the app. They are not intended to include detailed medical or clinical information.</p><p data-indent=\"1\">📹 Secure Telehealth Sessions: ShockTalk therapeutic sessions take place only through approved, secure telehealth tools used by your provider for care delivery.</p><p data-indent=\"1\">🎙️ No Unauthorized Recording: ShockTalk will never record your therapeutic sessions without your Free, Prior, and Informed Consent (FPIC).</p><p></p><h3>⚠️ Important Notice About Notifications</h3><p data-indent=\"1\">📡 Third-Party Delivery Services: Push notifications on iPhone are delivered through Apple’s push notification infrastructure, and similar platform services may be used on other devices. These services may process the technical information needed to deliver a notification.</p><p data-indent=\"1\">🧾 Minimal Data in Alerts: Because notifications pass through platform delivery systems, ShockTalk designs notification content to minimize sensitive details and avoid placing detailed clinical information in push alerts.</p><p data-indent=\"1\">📲 Notifications Are a Prompt, Not a Medical Record: Notifications are meant to direct you back into the ShockTalk app or your provider’s secure care workflow. They are not a replacement for your health record, treatment plan, or direct clinical communication.<br></p><h3>📅 Scheduling and Booking Tools</h3><p data-indent=\"1\">📆 Scheduling Layers May Be Used: ShockTalk may use tools such as Calendly or similar scheduling platforms to support appointment booking and coordination.</p><p data-indent=\"1\">🛡️ Clinical Records Stay Separate: These scheduling tools are used for logistics and convenience, not for storing full clinical records. Sensitive documentation and care-related records remain in secure clinical systems.<br></p><h3>🤔 Is this unusual?</h3><p data-indent=\"1\">Not at all! This is similar to how widely-used services operate:</p><p data-indent=\"1\">📩 Many organizations use basic reminders through apps, email, or SMS while keeping sensitive health information in separate secure systems.</p><p data-indent=\"1\">📆 Many providers use scheduling tools to coordinate appointments, while detailed clinical documentation stays in HIPAA-compliant platforms designed for healthcare.</p><p data-indent=\"1\">ShockTalk follows this familiar model—making sure your most sensitive health information remains safe and secure at all times, while giving you a convenient, culturally tailored experience.<br></p><h3>✊🏽 Your Data, Your Choice</h3><p data-indent=\"1\">At ShockTalk, you control your information:</p><p data-indent=\"1\">📧 If you have any questions or need support, reach out at <a href=\"mailto:connect@shocktalk.io\">connect@shocktalk.io</a> or via Instagram any time!</p>"
+   }
+  ]
+ }
+]

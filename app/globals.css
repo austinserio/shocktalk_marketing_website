@@ -1,26 +1,546 @@
 @import "tailwindcss";
 
+/*
+  ShockTalk design system — a measured reproduction of shocktalk.io (Squarespace 7.1).
+  See AGENTS.md › "Design system" for how to use it.
+
+  1. Raw tokens (:root)        — every value measured from the live site
+  2. Tailwind theme (@theme)   — tokens exposed as utilities: text-h2, py-section-md, px-gutter…
+  3. Base (@layer base)
+  4. Components (@layer components) — styles the React components in components/ui rely on
+  5. Site animations           — scroll-in reveals (components/SiteAnimations.tsx)
+
+  Squarespace sizes type as `(scale - 1) * 1.2 * unit + 1rem`; the unit is 1vw from
+  768px up and 1vh on phones. Section padding uses vmax. The coefficients below are
+  `(scale - 1) * 1.2` for each site text style.
+*/
+
+/* ---------- 1. Raw tokens ---------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: rgb(237, 170, 60);
+  --muted: rgb(168, 166, 161);
+
+  --fu: 1vw; /* font unit */
+  --su: 1vmax; /* section spacing unit */
+  --gutter: 3vw; /* site gutter */
+
+  /*
+    The live site uses Adobe's futura-pt. Jost is the closest open substitute but
+    runs ~4.5% wider with taller caps; rendering it at 95.5% of the nominal size
+    (line-height and tracking stay at the nominal size) reproduces futura-pt's
+    widths, line breaks and cap height. Only display sizes use it.
+  */
+  --jost-scale: 0.955;
+
+  --fs-h2: calc(2.16 * var(--fu) + 1rem);
+  --fs-h3: calc(1.44 * var(--fu) + 1rem);
+  --fs-h4: calc(0.72 * var(--fu) + 1rem);
+  --fs-logo: calc(1.2 * var(--fu) + 1rem);
+  --fs-list-title: calc(0.24 * var(--fu) + 1rem);
+  --fs-large: calc(0.6 * var(--fu) + 1rem);
+  /* Squarespace caps the small paragraph at 0.9rem from 768px up */
+  --fs-small: min(0.9rem, calc(1rem - 0.12 * var(--fu)));
+  --fs-btn-large: calc(0.12 * var(--fu) + 1rem);
+  --fs-btn-small: calc(1rem - 0.24 * var(--fu));
+
+  /* Header: 2.5vw/3vw padding around the 63px "download" button on desktop */
+  --header-pad-y: 2.5vw;
+  --header-pad-x: 3vw;
+  --header-btn-h: calc(41.6px + 1.2124 * var(--fs-btn-large));
+  --header-h: calc(var(--header-pad-y) * 2 + var(--header-btn-h));
 }
+
+@media (max-width: 767px) {
+  :root {
+    --fu: 1vh;
+    --gutter: 6vw;
+    --fs-small: calc(1rem - 0.12 * var(--fu));
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    /* Mobile header: 6vw padding around the 37px burger */
+    --header-pad-y: 6vw;
+    --header-pad-x: 6vw;
+    --header-h: calc(12vw + 37px);
+  }
+}
+
+/* ---------- 2. Tailwind theme ---------- */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-display: var(--font-jost), sans-serif;
+
+  /* Display sizes — pair with `font-display` (they include the Jost correction) */
+  --text-h2: calc(var(--fs-h2) * var(--jost-scale));
+  --text-h2--line-height: calc(var(--fs-h2) * 1.2992);
+  --text-h2--letter-spacing: calc(var(--fs-h2) * -0.05);
+  --text-h2--font-weight: 700;
+
+  --text-h3: calc(var(--fs-h3) * var(--jost-scale));
+  --text-h3--line-height: calc(var(--fs-h3) * 1.3328);
+  --text-h3--letter-spacing: calc(var(--fs-h3) * -0.05);
+  --text-h3--font-weight: 700;
+
+  --text-h4: calc(var(--fs-h4) * var(--jost-scale));
+  --text-h4--line-height: calc(var(--fs-h4) * 1.3664);
+  --text-h4--letter-spacing: calc(var(--fs-h4) * -0.05);
+  --text-h4--font-weight: 700;
+
+  --text-logo: calc(var(--fs-logo) * var(--jost-scale));
+  --text-logo--line-height: calc(var(--fs-logo) * 1.4);
+  --text-logo--letter-spacing: calc(var(--fs-logo) * -0.04);
+  --text-logo--font-weight: 700;
+
+  --text-list-title: calc(var(--fs-list-title) * var(--jost-scale));
+  --text-list-title--line-height: calc(var(--fs-list-title) * 1.3);
+  --text-list-title--letter-spacing: calc(var(--fs-list-title) * -0.05);
+  --text-list-title--font-weight: 700;
+
+  /* The "Our Team" list-section title: h2 size, 1.8 line-height */
+  --text-list-heading: calc(var(--fs-h2) * var(--jost-scale));
+  --text-list-heading--line-height: calc(var(--fs-h2) * 1.8);
+  --text-list-heading--letter-spacing: calc(var(--fs-h2) * -0.05);
+  --text-list-heading--font-weight: 700;
+
+  /* Body sizes — Poppins Light */
+  --text-body: 16px;
+  --text-body--line-height: 1.8;
+  --text-large: var(--fs-large);
+  --text-large--line-height: 1.8;
+  --text-small: var(--fs-small);
+  --text-small--line-height: 1.8;
+
+  /* Spacing */
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-h);
+  --spacing-classic: 17px; /* classic-layout block padding (p-classic, -mx-classic) */
+  --spacing-section-sm: calc(3.3 * var(--su));
+  --spacing-section-md: calc(6.6 * var(--su));
+  --spacing-section-lg: calc(10 * var(--su));
+  --spacing-section-xl: calc(20 * var(--su));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- 3. Base ---------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    margin: 0;
+    min-height: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    color: #000;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- 4. Components ---------- */
+
+@layer components {
+  /* Muted, underlined link (footer, rich text) */
+  .link-muted,
+  .rte a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Rich text — mirrors Squarespace .sqs-html-content */
+  .rte {
+    @apply text-body font-light;
+  }
+
+  .rte p {
+    margin: 1rem 0;
+    white-space: pre-wrap;
+  }
+
+  .rte :is(h1, h2, h3, h4) {
+    margin: 2rem 0;
+    white-space: pre-wrap;
+  }
+
+  .rte h2 {
+    @apply font-display text-h2;
+  }
+
+  .rte h3 {
+    @apply font-display text-h3;
+  }
+
+  .rte h4 {
+    @apply font-display text-h4;
+  }
+
+  /* Per-element tracking override, e.g. style="--ls:-0.0875" on all-caps titles */
+  .rte :is(h2, h3, h4)[style*="--ls"] {
+    letter-spacing: calc(1em / var(--jost-scale) * var(--ls));
+  }
+
+  /* Squarespace keeps empty paragraphs/headings one line tall */
+  .rte :is(p, h1, h2, h3, h4):empty {
+    min-height: 1lh;
+  }
+
+  .rte strong {
+    font-weight: 700;
+  }
+
+  .rte > :first-child {
+    margin-top: 0;
+  }
+
+  .rte > :last-child {
+    margin-bottom: 0;
+  }
+
+  .rte .sqsrte-large {
+    @apply text-large;
+  }
+
+  .rte .sqsrte-small {
+    @apply text-small;
+  }
+
+  .rte [data-indent="1"] {
+    margin-left: 40px;
+  }
+
+  .rte [data-indent="2"] {
+    margin-left: 80px;
+  }
+
+  .rte pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font: inherit;
+    line-height: 1.8;
+  }
+
+  .rte code {
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: pre-wrap;
+  }
+
+  .rte :is(ul, ol) {
+    margin: 1rem 0;
+    padding-left: 40px;
+  }
+
+  /* Buttons (components/ui/Button.tsx) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 300px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: normal;
+    padding: 1.3rem 2.171rem;
+    white-space: nowrap;
+    transition: opacity 0.1s linear;
+  }
+
+  .btn:hover {
+    opacity: 0.8;
+  }
+
+  .btn--medium {
+    font-size: 16px;
+  }
+
+  .btn--large {
+    font-size: var(--fs-btn-large);
+  }
+
+  .btn--small {
+    font-size: var(--fs-btn-small);
+  }
+
+  /* Header "download" button uses the display font; --fs can be overridden */
+  .btn--header {
+    --fs: var(--fs-btn-large);
+    font-family: var(--font-jost), sans-serif;
+    font-size: calc(var(--fs) * var(--jost-scale));
+    line-height: calc(var(--fs) * 1.2124);
+    letter-spacing: calc(var(--fs) * -0.025);
+  }
+
+  /* Fills a Fluid Engine cell; text may wrap like the live site */
+  .btn--fill {
+    width: 100%;
+    height: 100%;
+    padding-block: 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Sections (components/ui/Section.tsx) */
+  .section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .section-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .section-bg > :is(video, img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .section__wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  /* Classic layout content width (components/ui/ClassicLayout.tsx) */
+  .layout-width {
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .layout-width {
+      width: var(--layout-w);
+    }
+  }
+
+  /* Fluid Engine grid (components/fluid/FluidSection.tsx) */
+  .fe {
+    --grid-gutter: calc(var(--gutter) - 11px);
+    --cell-max-width: calc((2560px - 11px * 7) / 8);
+    display: grid;
+    position: relative;
+    grid-template-rows: var(--fe-m-rows);
+    grid-template-columns:
+      minmax(var(--grid-gutter), 1fr)
+      repeat(8, minmax(0, var(--cell-max-width)))
+      minmax(var(--grid-gutter), 1fr);
+    row-gap: 11px;
+    column-gap: 11px;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    .fe {
+      --cell-max-width: calc((2560px - 11px * 23) / 24);
+      --container-width: min(2560px, calc(100vw - var(--gutter) * 2));
+      grid-template-rows: var(--fe-d-rows);
+      grid-template-columns:
+        minmax(var(--grid-gutter), 1fr)
+        repeat(24, minmax(0, var(--cell-max-width)))
+        minmax(var(--grid-gutter), 1fr);
+    }
+  }
+
+  .fe-block {
+    grid-area: var(--m-area);
+    z-index: var(--m-z);
+    display: flex;
+    flex-direction: column;
+    justify-content: var(--m-jc);
+    min-width: 0;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    .fe-block {
+      grid-area: var(--d-area);
+      z-index: var(--d-z);
+      justify-content: var(--d-jc);
+    }
+  }
+
+  .fe-image {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 1px;
+  }
+
+  .fe-button {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  /* Accordion (components/fluid/Accordion.tsx) */
+  .accordion-divider {
+    height: 1px;
+    background: #fff;
+  }
+
+  .accordion-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    line-height: normal;
+  }
+
+  .accordion-title {
+    flex: 1 1 auto;
+    padding-right: 14px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: normal;
+  }
+
+  .accordion-plus {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .accordion-plus::before,
+  .accordion-plus::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    transition: transform 0.3s ease;
+  }
+
+  .accordion-plus::before {
+    left: 0;
+    top: 7px;
+    width: 14px;
+    height: 1px;
+  }
+
+  .accordion-plus::after {
+    left: 6px;
+    top: 0;
+    width: 1px;
+    height: 14px;
+  }
+
+  .accordion-plus[data-open="true"]::after {
+    transform: rotate(90deg);
+  }
+
+  .accordion-desc {
+    margin: 16px 0;
+    padding: 24px 0 16px;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+  }
+
+  /* Form inputs (components/fluid/SupportForm.tsx) — black underline, as on live */
+  .form-input {
+    display: block;
+    width: 100%;
+    padding: 5px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+    color: #000;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    outline: none;
+    border-radius: 0;
+  }
+
+  /* Mobile menu (components/Header.tsx) */
+  .mobile-menu-item {
+    display: inline-flex;
+    align-items: center;
+    margin: 3vw 5vw;
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 8.5vw;
+    font-weight: 300;
+    line-height: 1;
+    color: #fff;
+  }
 }
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- 5. Site animations (components/SiteAnimations.tsx) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim :is([data-reveal="slide"], main h1, main h2, main h3, footer h3) {
+    transition-property: opacity, transform;
+    transition-duration: 0.6s;
+    transition-timing-function: ease;
+  }
+
+  html.js-anim :is([data-reveal="slide"], main h1, main h2, main h3, footer h3):not([data-in]) {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+
+  html.js-anim :is([data-reveal="fade"], main p:not(.accordion-desc p), main h4, footer p) {
+    transition-property: opacity;
+    transition-duration: 0.6s;
+    transition-timing-function: ease;
+  }
+
+  html.js-anim :is([data-reveal="fade"], main p:not(.accordion-desc p), main h4, footer p):not([data-in]) {
+    opacity: 0;
+  }
+}
+

@@ -1,0 +1,29 @@
+[
+ {
+  "height": "medium",
+  "mRows": 4,
+  "dRows": 16,
+  "blocks": [
+   {
+    "m": "1/2/3/10",
+    "d": "1/10/3/18",
+    "mz": 1,
+    "dz": 1,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h2 style=\"text-align:center\">Account Deletion</h2>"
+   },
+   {
+    "m": "3/2/5/10",
+    "d": "4/9/17/19",
+    "mz": 2,
+    "dz": 2,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p></p><h2>🙋🏽 <strong>Need to Delete Your Account?</strong></h2><p>We’ve got you covered. You can quickly delete your account at anytime from inside the ShockTalk app by:</p><p data-indent=\"1\">📱 Opening ShockTalk → Profile → Account management → Delete account</p><p data-indent=\"1\">💡 If you uninstalled the app, email <a href=\"mailto:connect@shocktalk.io?subject=Account%20Deletion%20Request\">connect@shocktalk.io</a> with the subject “Delete my ShockTalk account” and the email on the account.</p><p data-indent=\"1\">🌿 *Please note ShockTalk will retain data and records required to stay compliant with HIPAA requirements</p>"
+   }
+  ]
+ }
+]

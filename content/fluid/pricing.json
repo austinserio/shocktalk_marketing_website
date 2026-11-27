@@ -1,0 +1,402 @@
+[
+ {
+  "height": "small",
+  "mRows": 29,
+  "dRows": 16,
+  "blocks": [
+   {
+    "m": "1/2/5/10",
+    "d": "1/15/3/26",
+    "mz": 3,
+    "dz": 3,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h3></h3>"
+   },
+   {
+    "m": "5/2/20/10",
+    "d": "1/2/16/14",
+    "mz": 0,
+    "dz": 1,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/ios-home.png",
+    "alt": "",
+    "fit": "contain",
+    "pos": "center"
+   },
+   {
+    "m": "20/2/22/10",
+    "d": "3/15/5/26",
+    "mz": 5,
+    "dz": 5,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-large\">ShockTalk Platform Access</p>"
+   },
+   {
+    "m": "22/2/24/10",
+    "d": "4/15/6/26",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-large\"><strong>FREE</strong></p>"
+   },
+   {
+    "m": "24/2/26/10",
+    "d": "5/15/8/23",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p>Get anytime access to our growing network of Indigenous clinicians supported by HIPAA compliant telehealth and messaging services. Traditional facilitators, peers, elders, and support groups coming soon.<br></p><p><strong>Now available in so-called “New York State”</strong></p>"
+   },
+   {
+    "m": "26/2/28/10",
+    "d": "8/15/10/18",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "button",
+    "text": "download",
+    "href": "https://apps.apple.com/us/app/shocktalk/id6762379954",
+    "size": "medium"
+   },
+   {
+    "m": "28/2/30/10",
+    "d": "11/15/17/24",
+    "mz": 9,
+    "dz": 9,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p>✓ Anytime access to our growing network of Indigenous clinicians</p><p>✓ Engage with providers over HIPAA compliant video, over the phone, or in person</p><p>✓ Secure communication with your provider through HIPAA compliant messaging</p><p>✓ Access to upcoming features including traditional facilitators, peer providers, elders, and more included in your subscription</p>"
+   }
+  ]
+ },
+ {
+  "height": "custom",
+  "padY": 0.1,
+  "minHeight": "1vh",
+  "mRows": 2,
+  "dRows": 2,
+  "blocks": [
+   {
+    "m": "1/1/3/11",
+    "d": "2/1/3/27",
+    "mz": 1,
+    "dz": 1,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "marquee",
+    "items": [
+     "Mental healthcare for Indigenous peoples",
+     "Culture as prevention and treatment"
+    ]
+   }
+  ]
+ },
+ {
+  "height": "custom",
+  "padY": 0,
+  "mRows": 68,
+  "dRows": 30,
+  "blocks": [
+   {
+    "m": "3/2/5/10",
+    "d": "4/2/6/13",
+    "mz": 4,
+    "dz": 4,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h3>Membership Benefits</h3>"
+   },
+   {
+    "m": "6/2/15/10",
+    "d": "7/3/16/7",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/ios-profile-bio.png",
+    "alt": "",
+    "fit": "contain",
+    "pos": "left"
+   },
+   {
+    "m": "15/2/17/10",
+    "d": "7/7/9/12",
+    "mz": 5,
+    "dz": 5,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>Access Indigenous Mental Health Providers</h4>"
+   },
+   {
+    "m": "17/2/21/10",
+    "d": "10/7/15/12",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-end",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-small\">A ShockTalk subscription comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+   },
+   {
+    "m": "22/2/31/10",
+    "d": "7/16/16/20",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/iphone17a.png",
+    "alt": "",
+    "fit": "contain",
+    "pos": "left"
+   },
+   {
+    "m": "31/2/33/10",
+    "d": "7/20/9/25",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>HIPAA Compliant Access</h4>"
+   },
+   {
+    "m": "33/2/36/10",
+    "d": "10/20/13/25",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "flex-start",
+    "djc": "flex-end",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-small\">Built with HIPAA compliance in mind, ShockTalk offers HIPAA compliant video sessions and HIPAA compliant messaging, directly in our app.</p>"
+   },
+   {
+    "m": "37/2/46/10",
+    "d": "19/3/28/7",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/iphone17b.png",
+    "alt": "",
+    "fit": "contain",
+    "pos": "left"
+   },
+   {
+    "m": "46/2/48/10",
+    "d": "19/7/21/12",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>Realtime Provider Availability</h4>"
+   },
+   {
+    "m": "48/2/51/10",
+    "d": "21/7/25/12",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "flex-start",
+    "djc": "flex-end",
+    "kind": "text",
+    "html": "<p>Feel confident scheduling with ShockTalk. Our platform tracks the ongoing availability of our providers to ensure provider availability is always up to date, enabling seamless access to care.</p>"
+   },
+   {
+    "m": "52/2/61/10",
+    "d": "19/16/28/20",
+    "mz": 8,
+    "dz": 8,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/ios-support.png",
+    "alt": "",
+    "fit": "contain",
+    "pos": "left"
+   },
+   {
+    "m": "61/2/63/10",
+    "d": "19/20/21/25",
+    "mz": 7,
+    "dz": 7,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>Upcoming Features</h4>"
+   },
+   {
+    "m": "63/2/67/10",
+    "d": "21/20/25/25",
+    "mz": 8,
+    "dz": 8,
+    "mjc": "flex-start",
+    "djc": "flex-end",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-small\">Our platform is just getting started. In the coming months, we plan to add support for traditional healers, peers, elders, and peer support groups. Additional features on the horizon include a culturally tailored matching algorithm, and upcoming events from nearby cultural centers.</p>"
+   }
+  ]
+ },
+ {
+  "height": "custom",
+  "padY": 0,
+  "mRows": 32,
+  "dRows": 27,
+  "blocks": [
+   {
+    "m": "3/3/6/9",
+    "d": "3/3/5/14",
+    "mz": 2,
+    "dz": 2,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h3>Co-Founder &amp; Product Designer</h3>"
+   },
+   {
+    "m": "8/3/20/9",
+    "d": "3/15/24/25",
+    "mz": 5,
+    "dz": 5,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/team-austin.jpg",
+    "alt": "",
+    "fit": "cover",
+    "pos": "center"
+   },
+   {
+    "m": "20/3/22/9",
+    "d": "13/3/15/12",
+    "mz": 5,
+    "dz": 5,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>Austin Serio</h4>"
+   },
+   {
+    "m": "21/3/23/9",
+    "d": "14/3/15/12",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<pre><code>Co-Founder &amp; Product Designer</code></pre>"
+   },
+   {
+    "m": "23/3/28/9",
+    "d": "15/3/21/12",
+    "mz": 4,
+    "dz": 4,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p class=\"sqsrte-small\">Austin is the co-founder and product designer of ShockTalk. They are Italian-American on their father’s side, and the descendant of white and Indigenous sharecroppers on their mother’s side. Austin is both Chicoran Shakori, and an honorary member of the Waccamaw Indian People of South Carolina.<br><br>Over six years — much of it as a solo designer and engineer — Austin built ShockTalk from a prototype into a HIPAA-compliant telehealth platform connecting Indigenous communities with Indigenous providers.<br><br>Austin believes care should be owned by both the communities and workers involved in the care delivery process, which is why ShockTalk is built as a cooperative rather than a conventional startup.</p>"
+   },
+   {
+    "m": "29/3/31/9",
+    "d": "22/3/24/8",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "button",
+    "text": "Learn More",
+    "href": "/team",
+    "size": "medium"
+   }
+  ]
+ },
+ {
+  "height": "small",
+  "mRows": 13,
+  "dRows": 4,
+  "blocks": [
+   {
+    "m": "2/2/11/10",
+    "d": "1/2/3/26",
+    "mz": 1,
+    "dz": 1,
+    "mjc": "flex-start",
+    "djc": "center",
+    "kind": "text",
+    "html": "<h2 style=\"text-align:center\">Gain access to our Indigenous provider network when you sign up.</h2>"
+   }
+  ]
+ },
+ {
+  "height": "small",
+  "mRows": 17,
+  "dRows": 14,
+  "blocks": [
+   {
+    "m": "1/2/4/10",
+    "d": "1/2/3/12",
+    "mz": 8,
+    "dz": 3,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h3>Frequently Asked Questions</h3>"
+   },
+   {
+    "m": "7/2/17/10",
+    "d": "1/14/11/26",
+    "mz": 10,
+    "dz": 5,
+    "mjc": "flex-start",
+    "djc": "center",
+    "kind": "accordion",
+    "items": [
+     {
+      "q": "What's included with a membership?",
+      "a": "<p>A ShockTalk subscription comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+     },
+     {
+      "q": "When are new features arriving?",
+      "a": "<p>ShockTalk is a big project, with lots planned to serve community. We are currently working to add traditional healers, Indigenous peers, and elders to our provider network. Further down the line, we plan to implement a culturally tailored matching algorithm and culturally tailored content.<br><br>Updates are typically released via the App Store once a month.</p>"
+     },
+     {
+      "q": "Can I cancel my membership at any time?",
+      "a": "<p>Memberships are flexible and can be canceled at any time from your account. You’ll retain access through the end of your current billing cycle.<br><br>Please note, you may still be responsible for any applicable co-pays if you do not cancel any upcoming sessions prior to unsubscribing.</p>"
+     },
+     {
+      "q": "Who's eligible for platform access?",
+      "a": "<p>ShockTalk is open to Indigenous peoples of the Americas and the Pacific Islands, regardless of state or federal recognition status.<br><br>Due to limited provider capacity, membership is currently unavailable for non-Indigenous communities.</p>"
+     },
+     {
+      "q": "What's the Founding Member Special?",
+      "a": "<p>For a limited time, we are offering ShockTalk to community for $9.99 to celebrate the platform’s debut. After 6 years in development, we’re excited to share the platform with community.<br><br>The Founding Member Special is tentatively scheduled until August 30th. However, we may extend the duration of the special depending on platform growth and user feedback.</p>"
+     },
+     {
+      "q": "Where is ShockTalk available?",
+      "a": "<p>Currently our platform is available in so-called “New York State”.<br><br>We are working to expand to additional areas soon.</p>"
+     },
+     {
+      "q": "Are there waitlists?",
+      "a": "<p>Great question! There are 2 types of waitlists on ShockTalk: the platform waitlist, and the provider waitlist.<br><br><strong>Platform Waitlist:</strong> If you’re located in an area without any active ShockTalk providers, you’ll be invited to join our platform waitlist. By joining the platform waitlist through our app, we can notify you directly when ShockTalk is available in your area. <em><u>Joining the platform waitlist does not require a paid subscription.</u></em><br><br><strong>Provider Waitlists:</strong>If a provider is currently full or not accepting new clients, they can choose to enable a waitlist. After joining a provider waitlist, you will be notified when you are next in line to be seen. Provider waitlists require an active subscription.</p>"
+     }
+    ]
+   }
+  ]
+ }
+]

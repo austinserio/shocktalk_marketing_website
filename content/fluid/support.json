@@ -1,0 +1,61 @@
+[
+ {
+  "height": "medium",
+  "mRows": 46,
+  "dRows": 27,
+  "blocks": [
+   {
+    "m": "1/2/3/10",
+    "d": "1/2/3/13",
+    "mz": 1,
+    "dz": 1,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h2>Questions on ShockTalk?</h2>"
+   },
+   {
+    "m": "4/2/7/10",
+    "d": "4/2/6/10",
+    "mz": 6,
+    "dz": 6,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<p>Reach out anytime by filling out the form below, or emailing us directly at connect@shocktalk.io.</p>"
+   },
+   {
+    "m": "3/2/5/10",
+    "d": "3/2/5/10",
+    "mz": 5,
+    "dz": 5,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "text",
+    "html": "<h4>We’re here to help.</h4>"
+   },
+   {
+    "m": "7/2/30/10",
+    "d": "6/2/7/13",
+    "mz": 3,
+    "dz": 3,
+    "mjc": "flex-start",
+    "djc": "flex-start",
+    "kind": "form"
+   },
+   {
+    "m": "33/2/47/10",
+    "d": "1/14/25/26",
+    "mz": 4,
+    "dz": 4,
+    "mjc": "center",
+    "djc": "center",
+    "kind": "image",
+    "src": "/images/support-preview.png",
+    "alt": "",
+    "fit": "cover",
+    "pos": "center"
+   }
+  ]
+ }
+]
