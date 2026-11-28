@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 /*
   Visual match of the Squarespace form on /support (underline inputs, small
@@ -40,13 +41,16 @@ export function SupportForm() {
       if (!res.ok) {
         setStatus("error");
         setError(payload?.error ?? "Something went wrong. Please try again.");
+        trackEvent("support_form_submit", { status: "error" });
         return;
       }
       form.reset();
       setStatus("sent");
+      trackEvent("support_form_submit", { status: "success" });
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again.");
+      trackEvent("support_form_submit", { status: "error" });
     }
   }
 

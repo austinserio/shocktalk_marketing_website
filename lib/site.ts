@@ -1,6 +1,8 @@
 export const site = {
   name: "ShockTalk",
   email: "connect@shocktalk.io",
+  /** GA4 Measurement ID; override with NEXT_PUBLIC_GA_MEASUREMENT_ID if needed. */
+  gaMeasurementId: "G-5PL21FMZ1F",
   appStoreUrl: "https://apps.apple.com/us/app/shocktalk/id6762379954",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.austinserio.shocktalkmobile&hl=en_US",

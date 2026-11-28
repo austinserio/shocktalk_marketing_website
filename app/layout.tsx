@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Jost, Poppins } from "next/font/google";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
           <style>{`html.js-anim * { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
         <SiteShell>{children}</SiteShell>
+        <GoogleAnalytics />
       </body>
     </html>
   );
