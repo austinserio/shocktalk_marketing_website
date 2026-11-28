@@ -4,7 +4,7 @@
   dev server, at the same viewport size, and diff the two outputs.
 
   It first settles scroll-in animations on both sites (Squarespace's
-  .preSlide/.preFade and our data-reveal), then lists every visible heading,
+  .preSlide/.preFade and ours), then lists every visible heading,
   paragraph, link, button and image as:
     text | x,y width×height | font-size/weight/letter-spacing
   Page heights can match while things are wrong horizontally (e.g. a squeezed
@@ -17,8 +17,11 @@
     e.style.transform = "none";
     e.style.opacity = "1";
   });
-  // Local: mark everything revealed
-  document.querySelectorAll("[data-reveal], main *, footer *, header *").forEach((e) => e.setAttribute("data-in", ""));
+  // Local: force reveal targets to their resting state (beats running animations)
+  const rest = document.createElement("style");
+  rest.textContent = `:is([data-reveal], main h1, main h2, main h3, main h4, main p, footer h3, footer p) {
+    opacity: 1 !important; transform: none !important; }`;
+  document.head.append(rest);
   for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
     window.scrollTo({ top: y, behavior: "instant" });
     await new Promise((r) => setTimeout(r, 50));

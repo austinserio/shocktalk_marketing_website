@@ -13,7 +13,7 @@ function isActive(pathname: string, href: string) {
 
 /* Squarespace draws the active underline as a 1px background line. */
 const navLinkClass =
-  "inline-block py-[0.1em] text-[16px] font-light leading-[1.8] bg-no-repeat";
+  "inline-block py-[0.1em] text-body font-light bg-no-repeat";
 
 function activeStyle(active: boolean) {
   return active

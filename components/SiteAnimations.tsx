@@ -10,18 +10,37 @@ import { useEffect } from "react";
   - 0.6s ease; each element's delay is its document index × 0.6s / total.
   - everything inside a section starts once that section enters the
     viewport; the header starts on load.
-  Keep these selectors in sync with the matching rules in globals.css.
+
+  The hidden starting state lives in CSS (globals.css §5) and reveals play via
+  the Web Animations API with `fill: "forwards"`. Nothing here writes DOM
+  attributes: Next streams and hydrates page content after the layout, so
+  touching server-rendered markup from here would cause hydration mismatches.
+
+  Keep these selectors in sync with globals.css §5.
 */
-export const REVEAL_SELECTOR = [
-  "[data-reveal]",
-  "main h1",
-  "main h2",
-  "main h3",
-  "footer h3",
-  "main p:not(.accordion-desc p)",
-  "main h4",
-  "footer p",
-].join(",");
+export const SLIDE_SELECTOR =
+  '[data-reveal="slide"], main h1, main h2, main h3, footer h3';
+export const FADE_SELECTOR =
+  '[data-reveal="fade"], main p:not(.accordion-desc p), main h4, footer p';
+const ALL = `${SLIDE_SELECTOR}, ${FADE_SELECTOR}`;
+
+const DURATION = 600;
+const revealed = new WeakSet<Element>();
+
+function play(el: HTMLElement, delay: number) {
+  if (revealed.has(el)) return;
+  revealed.add(el);
+  const slide = el.matches(SLIDE_SELECTOR);
+  el.animate(
+    slide
+      ? [
+          { opacity: 0, transform: "translateY(30%)" },
+          { opacity: 1, transform: "none" },
+        ]
+      : [{ opacity: 0 }, { opacity: 1 }],
+    { duration: DURATION, delay, easing: "ease", fill: "forwards" },
+  );
+}
 
 export function SiteAnimations() {
   const pathname = usePathname();
@@ -29,21 +48,14 @@ export function SiteAnimations() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const all = [...document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)];
-    const step = all.length ? 0.6 / all.length : 0;
-    all.forEach((el, i) => {
-      if (!el.hasAttribute("data-in")) {
-        el.style.transitionDelay = `${(i * step).toFixed(4)}s`;
-      }
-    });
-
+    // Delay = document index × 0.6s / total, computed when a section reveals so
+    // late-arriving content gets a sensible position too.
     const reveal = (root: Element) => {
-      root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
-        el.setAttribute("data-in", "");
-      });
-      if (root instanceof HTMLElement && root.matches(REVEAL_SELECTOR)) {
-        root.setAttribute("data-in", "");
-      }
+      const all = [...document.querySelectorAll<HTMLElement>(ALL)];
+      const step = all.length ? DURATION / all.length : 0;
+      root
+        .querySelectorAll<HTMLElement>(ALL)
+        .forEach((el) => play(el, Math.max(0, all.indexOf(el)) * step));
     };
 
     const header = document.querySelector("header");
@@ -52,19 +64,35 @@ export function SiteAnimations() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            reveal(entry.target);
-            observer.unobserve(entry.target);
-          }
+          // Keep observing: content mounted later in a section reveals on re-entry.
+          if (entry.isIntersecting) reveal(entry.target);
         }
       },
       { threshold: 0 },
     );
-    document
-      .querySelectorAll("main section, footer")
-      .forEach((section) => observer.observe(section));
 
-    return () => observer.disconnect();
+    // Sections already on screen start immediately (don't wait for the
+    // observer's first callback); later ones start as they scroll into view.
+    const watched = new WeakSet<Element>();
+    const watchSections = () =>
+      document.querySelectorAll("main section, footer").forEach((section) => {
+        if (watched.has(section)) return;
+        watched.add(section);
+        const r = section.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) reveal(section);
+        observer.observe(section);
+      });
+    watchSections();
+
+    // Page content can stream in after this effect runs; pick up new sections.
+    const main = document.querySelector("main");
+    const mutations = new MutationObserver(watchSections);
+    if (main) mutations.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
   }, [pathname]);
 
   return null;

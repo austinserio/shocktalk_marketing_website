@@ -4,6 +4,17 @@
   `data-indent="1|2"` indents and muted underlined links.
   Only pass trusted, first-party HTML (content/*.json).
 */
-export function RichText({ html, className = "" }: { html: string; className?: string }) {
-  return <div className={`rte ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+export function RichText({
+  html,
+  className = "",
+}: {
+  html: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rte ${className}`}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }

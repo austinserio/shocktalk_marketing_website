@@ -12,6 +12,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 This site is a pixel-level reproduction of the live Squarespace site **https://shocktalk.io**. Every size, gap and breakpoint below was measured from it. Keep new work inside this system so pages stay consistent with live.
 
+**Start here:**
+- **`/style-guide`** (`app/style-guide/page.tsx`, not linked and noindex) renders every token and component below. Copy from it.
+- **`npm run check:design`** must pass. It scans every `.tsx` file under `app/`, so page-local components count too. It rejects anything that bypasses the system: arbitrary values like `mt-[12px]`, inline `style`, raw colors, or Tailwind sizes and colors outside the theme (`text-lg`, `text-gray-500`, `leading-7`, …). Measured one-off values belong inside a component, not in a page. If a page needs something new, add a token or a `components/ui` component first.
+
 ## How sizing works
 
 Squarespace scales type with the viewport, using `(scale − 1) × 1.2 × unit + 1rem`, where the unit is **1vw from 768px up and 1vh on phones**. Section padding scales with **vmax**. The raw values live as CSS variables at the top of `app/globals.css`. Breakpoints are Tailwind's `md` (768px, the phone → tablet/desktop layout switch) and `lg` (1024px, the mobile → desktop header switch).
@@ -28,6 +32,7 @@ Squarespace scales type with the viewport, using `(scale − 1) × 1.2 × unit +
 | `text-body` · `text-large` · `text-small` | Paragraphs: 16px, Squarespace "large", Squarespace "small" (all 1.8 line-height) |
 | `text-accent` / `bg-accent` (#EDAA3C) · `text-muted` | Brand orange · grey link color |
 | `px-gutter` | Site side gutter (3vw, 6vw on phones) |
+| `px-edge` / `pb-edge` | Fixed 3vw page edge at every width (list sections, the Product Vision hero bottom) |
 | `py-section-sm` / `-md` / `-lg` / `-xl` | Section padding (3.3 / 6.6 / 10 / 20 × vmax) |
 | `pt-header` | Clearance for the absolutely positioned header |
 | `p-classic` / `-mx-classic` | 17px classic-layout block padding |
@@ -39,32 +44,74 @@ Squarespace scales type with the viewport, using `(scale − 1) × 1.2 × unit +
 
 All shared components are in `components/ui` (import from `@/components/ui`):
 
-- **`<Section height first inset padding align background as id>`**: one Squarespace page section. Pages are stacks of these.
+- **`<Section height first inset padding paddingTop paddingBottom align background as id>`**: one Squarespace page section. Pages are stacks of these.
   - `height` sets the min-height: `small` 33vh, `medium` 66vh, `large` 100vh, or `auto`. It also picks the matching padding.
+    - `small`: short bands, like call-to-action strips, an FAQ beside a heading, or a one-row text section.
+    - `medium`: the default for heroes and ordinary content sections.
+    - `large`: full-screen heroes and long reading sections (Product Vision's story).
+    - `auto`: only for sections that size themselves, such as list sections and the gallery reel.
+  - `padding`, `paddingTop` and `paddingBottom` override it with `sm`/`md`/`lg`/`xl` (section units), `edge` (3vw) or `none`.
   - `first` clears the header; it goes on every page's first section.
   - `inset` adds the side gutters.
   - `background` takes `<BackgroundVideo/>`, `<YouTubeBackground/>` or `<BackgroundImage/>`.
 - **`<ClassicLayout width="narrow|medium|wide" align>`** with **`<Block span start flush>`** and **`<Spacer>`**: Squarespace's classic 12-column layout. Content width is 50/75/100%, and columns stack below 768px.
   - `flush="top"` drops the desktop top padding of a first-row block.
   - `flush="y"` drops both vertical paddings, for single-row layouts.
-- **`<Heading level={2|3|4} as>`**, **`<RichText html>`** (Squarespace text-block styling, including `sqsrte-large`/`sqsrte-small` classes, `data-indent` and links), **`<Button href size="small|medium|large|header" fill>`** (external links open in a new tab).
-- **`ListSection`** (`components/ListSection.tsx`): the 3-column list section used on Team and Product Vision.
-- **`FluidSection`** (`components/fluid`): renders Fluid Engine data. Its block content is text, image, button, accordion, marquee or the support form.
+- **Text:**
+  - **`<Heading level={2|3|4} as>`** is a single heading.
+  - **`<Prose>`** wraps JSX paragraphs and headings with Squarespace text-block spacing. Use it whenever a block has more than one paragraph: bare `<p>`s have no margins under Tailwind's reset.
+  - **`<RichText html>`** does the same for HTML strings, including the `sqsrte-large`/`sqsrte-small` classes and `data-indent`.
+  - Inside either one, plain `<h2>`–`<h4>` pick up the display styles, and `className="text-large"` / `"text-small"` set paragraph sizes.
+- **`<Button href size="small|medium|large|header" fill>`**: external links open in a new tab.
+- **`<Reveal as="slide|fade">`**: opts children into the scroll-in animation (see Animations).
+- **`<Accordion items={[{ q, a }]}>`**: the FAQ accordion; `a` is rich-text HTML. It works in a classic `Block` or as a Fluid Engine block.
+- **`<CtaBand heading action image>`**: the closing call-to-action band (background image, heading left, button right, stacked on phones). `action` is usually `<Button size="large">`.
+- **`<ImageCard image title action imageSide>`** with paragraph children: the home-page card (image one side, caption the other, stacked on phones).
+- **`<GalleryReel images height>`**: an edge-to-edge image strip at a fixed vh height, with the first image centred.
+- **`<ListSection preset="profiles|cards" items title first>`** (`components/ListSection.tsx`): the 3-column list section. `profiles` is Team's portrait photos; `cards` is Product Vision's image/title/text/button cards. Individual measurements can be overridden as props.
+- **`<FluidSection data first background>`** (`@/components/fluid/FluidSection`): renders a Fluid Engine section built with `lib/fluid.ts`. Its block content is text, image, button, accordion, marquee or the support form.
+
+## Common sections (house style for new pages)
+
+| Section | Build it with |
+| --- | --- |
+| Hero with an app screenshot | `<Section first inset height="medium"><ClassicLayout><Block flush="y"><ImageCard … />` (`app/page.tsx`) |
+| Steps or feature columns | `<Section inset height="small"><ClassicLayout>`, then `<Block flush="top"><Heading level={2}>` and one `<Block span={4}>` per item containing `<Prose><h4>title</h4><p>…</p></Prose>` |
+| Image + title + text cards | `<ListSection preset="cards">`, or `preset="profiles"` for people |
+| FAQ | A heading block plus an `<Accordion>` block. Put them in a classic layout, or in a Fluid section to place them side by side the way Pricing does |
+| Closing call to action | `<CtaBand heading="…" action={<Button size="large">…</Button>} />` |
+| Free-form arrangement (overlapping, offset, mixed sizes) | Fluid Engine (below) |
+
+Item titles inside a section use `h4`. Section headings use `h2`, or `h3` for a smaller heading. `/style-guide` shows each of these.
 
 ## Adding a page
 
 1. Create `app/<route>/page.tsx` with `export const metadata = { title }`, and add it to `nav` or `footerLinks` in `lib/site.ts` if it should be linked.
 2. Pick a layout per section:
-   - **Free-form grid (most pages): Fluid Engine.** Build it with `fluidSection` + `place` from `lib/fluid.ts`. `app/how-it-works/page.tsx` is the worked example.
-     - Columns are 1–24 on desktop and 1–8 on phones; rows are ≈29px at 1440px (24px on phones) and grow with their content.
+   - **Use a pattern from "Common sections" above when one fits.**
+   - **Free-form grid: Fluid Engine.** Build it with `fluidSection` + `place` from `lib/fluid.ts` (example below; `app/how-it-works/page.tsx` is a full page).
+     - Columns are 1–24 on desktop and 1–8 on phones.
      - `align` sets vertical alignment inside the cell; `bleed` spans gutter to gutter.
-   - **Columned copy: `ClassicLayout`** (see `app/product-vision/page.tsx`).
-   - **Cards with image + title + text: `ListSection`.**
+     - **Sizing rows:** one desktop row plus its gap is ≈40px at 1440px wide; a phone row plus its gap is 35px. Give a block `rows ≈ content height ÷ 40` on desktop (÷ 35 on phones), rounded up. Typical sizes:
+       - a one-line heading: 2 rows
+       - each line of 16px text: about 1 row
+       - an accordion: about 2½ rows per question on desktop, 2 on phones
+       - a phone screenshot: 15–19 rows
+
+       Rows grow when content is taller, so undersizing doesn't clip anything, but it squeezes the gap to the next block. Check the result at all five sizes.
 3. The first section gets `first`. Put images in `public/images/`.
-4. Text in `main` animates automatically. Give any other element that should animate in (images, button wrappers) `data-reveal="slide"`, or `"fade"`.
-5. Run the parity/visual checks below at all five sizes.
+4. Animations: h1–h3, paragraphs and h4s in `main` animate automatically, and so do Fluid images, Fluid buttons, list images and list buttons. In a classic `Block`, wrap a button or image in `<Reveal>`, as `CtaBand` does. Exception: `ImageCard`'s `action` stays static, matching live.
+5. Run `npm run check:design`, `npx tsc --noEmit` and `npm run lint`, then look at the page at all five sizes. For pages that exist on live, also run the parity checks below.
+   - If `tsc` reports errors in `.next/types/validator.ts` about routes that no longer exist, they come from an old `next build`. Delete `.next/types`; the build regenerates it.
 
 ```tsx
+import type { Metadata } from "next";
+import { FluidSection } from "@/components/fluid/FluidSection";
+import { button, fluidSection, image, place, text } from "@/lib/fluid";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "example" };
+
 const section = fluidSection({
   height: "medium",
   blocks: [
@@ -83,7 +130,10 @@ export default function Page() { return <FluidSection first data={section} />; }
 - Each animation takes 0.6s with `ease`. The delay is the element's position on the page × 0.6s ÷ the number of animated elements.
 - Elements start when their section enters the viewport.
 
-The CSS selectors in `globals.css` §5 must stay in sync with `REVEAL_SELECTOR`. Anything rendered after load (like accordion answers) must be excluded, or it would stay hidden.
+How it's built:
+- The hidden starting state is CSS (`globals.css` §5). Its selectors must stay in sync with `SLIDE_SELECTOR` and `FADE_SELECTOR` in `SiteAnimations.tsx`.
+- Reveals play through the Web Animations API (`fill: "forwards"`) and never write DOM attributes. Next hydrates page content after the layout, so writing attributes onto server-rendered markup causes hydration mismatches. Don't change this to class or attribute toggling.
+- Content that appears after load (like accordion answers) must be excluded from the selectors, or it stays hidden until its section scrolls back into view.
 
 ## Content synced from the live site
 
@@ -108,5 +158,5 @@ Height alone isn't enough, so always compare layout too. If a background browser
 
 **Dev server notes:**
 - Needs Node ≥ 20.
-- `next dev` occasionally misses an edit to `app/globals.css`. Changing the file again (even adding a newline) forces a rebuild.
+- `next dev` occasionally misses an edit, most often to `app/globals.css` but sometimes to `.tsx` files written by scripts. If the page doesn't reflect your change, change the file again (even adding a newline) and wait a few seconds before re-checking.
 - Changes to `next.config.ts` restart the server.

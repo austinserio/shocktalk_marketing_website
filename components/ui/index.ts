@@ -3,4 +3,15 @@ export { ClassicLayout, Block, Spacer } from "./ClassicLayout";
 export { Button, type ButtonSize } from "./Button";
 export { Heading } from "./Heading";
 export { RichText } from "./RichText";
-export { BackgroundVideo, YouTubeBackground, BackgroundImage } from "./Backgrounds";
+export {
+  BackgroundVideo,
+  YouTubeBackground,
+  BackgroundImage,
+} from "./Backgrounds";
+export { ImageCard } from "./ImageCard";
+export { GalleryReel } from "./GalleryReel";
+export { Prose } from "./Prose";
+export { Reveal } from "./Reveal";
+export { CtaBand } from "./CtaBand";
+// The FAQ accordion works anywhere — inside a classic Block as well as a Fluid section.
+export { Accordion } from "@/components/fluid/Accordion";

@@ -124,6 +124,7 @@
   /* Spacing */
   --spacing-gutter: var(--gutter);
   --spacing-header: var(--header-h);
+  --spacing-edge: 3vw; /* fixed 3vw page edge (list sections, hero bottoms) */
   --spacing-classic: 17px; /* classic-layout block padding (p-classic, -mx-classic) */
   --spacing-section-sm: calc(3.3 * var(--su));
   --spacing-section-md: calc(6.6 * var(--su));
@@ -521,26 +522,22 @@
 
 /* ---------- 5. Site animations (components/SiteAnimations.tsx) ---------- */
 
+/*
+  Starting state only. Reveals are Web Animations with fill: forwards, which
+  override these declarations; no attributes are toggled. Selectors must match
+  SLIDE_SELECTOR / FADE_SELECTOR in SiteAnimations.tsx.
+*/
 @media (prefers-reduced-motion: no-preference) {
   html.js-anim :is([data-reveal="slide"], main h1, main h2, main h3, footer h3) {
-    transition-property: opacity, transform;
-    transition-duration: 0.6s;
-    transition-timing-function: ease;
-  }
-
-  html.js-anim :is([data-reveal="slide"], main h1, main h2, main h3, footer h3):not([data-in]) {
     opacity: 0;
     transform: translateY(30%);
   }
 
   html.js-anim :is([data-reveal="fade"], main p:not(.accordion-desc p), main h4, footer p) {
-    transition-property: opacity;
-    transition-duration: 0.6s;
-    transition-timing-function: ease;
-  }
-
-  html.js-anim :is([data-reveal="fade"], main p:not(.accordion-desc p), main h4, footer p):not([data-in]) {
     opacity: 0;
   }
 }
+
+
+
 

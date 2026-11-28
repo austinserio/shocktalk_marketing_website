@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 export type SectionHeight = "small" | "medium" | "large" | "auto";
-export type SectionPadding = "sm" | "md" | "lg" | "xl" | "none";
+export type SectionPadding = "sm" | "md" | "lg" | "xl" | "edge" | "none";
 
 /* Squarespace section heights: small 33vh, medium 66vh, large 100vh */
 const MIN_HEIGHT: Record<SectionHeight, string> = {
@@ -24,7 +24,26 @@ const PADDING: Record<SectionPadding, string> = {
   md: "py-section-md",
   lg: "py-section-lg",
   xl: "py-section-xl",
+  edge: "py-edge",
   none: "",
+};
+
+const PADDING_TOP: Record<SectionPadding, string> = {
+  sm: "pt-section-sm",
+  md: "pt-section-md",
+  lg: "pt-section-lg",
+  xl: "pt-section-xl",
+  edge: "pt-edge",
+  none: "pt-0",
+};
+
+const PADDING_BOTTOM: Record<SectionPadding, string> = {
+  sm: "pb-section-sm",
+  md: "pb-section-md",
+  lg: "pb-section-lg",
+  xl: "pb-section-xl",
+  edge: "pb-edge",
+  none: "pb-0",
 };
 
 type Props = {
@@ -33,6 +52,9 @@ type Props = {
   height?: SectionHeight;
   /** vertical padding of the content wrapper (vmax-based like Squarespace) */
   padding?: SectionPadding;
+  /** override just the top / bottom padding */
+  paddingTop?: SectionPadding;
+  paddingBottom?: SectionPadding;
   /** first section on the page: clears the absolutely positioned header */
   first?: boolean;
   /** add the site gutter (3vw desktop / 6vw phone) left and right */
@@ -57,6 +79,8 @@ export function Section({
   children,
   height = "auto",
   padding,
+  paddingTop,
+  paddingBottom,
   first,
   inset,
   align = "center",
@@ -68,7 +92,11 @@ export function Section({
   wrapClassName = "",
   wrapStyle,
 }: Props) {
-  const pad = PADDING[padding ?? DEFAULT_PADDING[height]];
+  const base = padding ?? DEFAULT_PADDING[height];
+  const pad =
+    paddingTop || paddingBottom
+      ? `${PADDING_TOP[paddingTop ?? base]} ${PADDING_BOTTOM[paddingBottom ?? base]}`
+      : PADDING[base];
   return (
     <Tag
       id={id}
@@ -85,7 +113,12 @@ export function Section({
     >
       {background && <div className="section-bg">{background}</div>}
       <div
-        className={["section__wrap", pad, inset ? "px-gutter" : "", wrapClassName]
+        className={[
+          "section__wrap",
+          pad,
+          inset ? "px-gutter" : "",
+          wrapClassName,
+        ]
           .filter(Boolean)
           .join(" ")}
         style={wrapStyle}

@@ -11,14 +11,28 @@ export function BackgroundVideo({
   poster?: string;
 }) {
   return (
-    <video autoPlay muted loop playsInline poster={poster} aria-hidden style={{ opacity: 0.85 }}>
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      poster={poster}
+      aria-hidden
+      style={{ opacity: 0.85 }}
+    >
       <source src={src} type="video/mp4" />
     </video>
   );
 }
 
 /* Muted, looping YouTube video scaled to cover the section (Product Vision hero). */
-export function YouTubeBackground({ videoId, title }: { videoId: string; title: string }) {
+export function YouTubeBackground({
+  videoId,
+  title,
+}: {
+  videoId: string;
+  title: string;
+}) {
   return (
     <div className="absolute inset-0 [container-type:size]">
       <iframe
@@ -39,11 +53,22 @@ export function YouTubeBackground({ videoId, title }: { videoId: string; title: 
 }
 
 /* Cover image with Squarespace's default 15% black overlay. */
-export function BackgroundImage({ src, overlay = 0.15 }: { src: string; overlay?: number }) {
+export function BackgroundImage({
+  src,
+  overlay = 0.15,
+}: {
+  src: string;
+  overlay?: number;
+}) {
   return (
     <>
       <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
-      {overlay > 0 && <div className="absolute inset-0 bg-black" style={{ opacity: overlay }} />}
+      {overlay > 0 && (
+        <div
+          className="absolute inset-0 bg-black"
+          style={{ opacity: overlay }}
+        />
+      )}
     </>
   );
 }

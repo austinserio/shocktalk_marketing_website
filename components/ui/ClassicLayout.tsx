@@ -94,7 +94,13 @@ export function Block({
   return (
     <div
       id={id}
-      className={["p-classic", SPAN[span], start ? START[start] : "", FLUSH[flush], className]
+      className={[
+        "p-classic",
+        SPAN[span],
+        start ? START[start] : "",
+        FLUSH[flush],
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
     >
@@ -112,7 +118,12 @@ export function Spacer({
   return (
     <div
       aria-hidden
-      className={["hidden p-classic md:block", SPAN[span], start ? START[start] : "", FLUSH[flush]]
+      className={[
+        "hidden p-classic md:block",
+        SPAN[span],
+        start ? START[start] : "",
+        FLUSH[flush],
+      ]
         .filter(Boolean)
         .join(" ")}
     >

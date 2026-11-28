@@ -10,13 +10,9 @@ export default function TeamPage() {
   return (
     <ListSection
       first
+      preset="profiles"
       title="Our Team"
       items={team as ListItem[]}
-      padding="md"
-      gap={100}
-      ratio={4 / 3}
-      mediaGap={4}
-      descGap={1}
     />
   );
 }
