@@ -51,3 +51,6 @@ __pycache__/
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+# wrangler-generated runtime types (large); Env is in types/cloudflare-env.d.ts
+/cloudflare-env.d.ts
