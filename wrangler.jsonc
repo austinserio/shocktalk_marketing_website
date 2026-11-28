@@ -3,6 +3,12 @@
 	"main": ".open-next/worker.js",
 	"name": "shocktalk-marketing-website",
 	"account_id": "504ba8d42032b9a13b69c4b99111e74b",
+	"workers_dev": true,
+	// Apex is also served via shocktalk-application-router → MARKETING binding.
+	"routes": [
+		{ "pattern": "shocktalk.io", "custom_domain": true },
+		{ "pattern": "www.shocktalk.io", "custom_domain": true }
+	],
 	"compatibility_date": "2026-11-28",
 	"compatibility_flags": [
 		"nodejs_compat",
