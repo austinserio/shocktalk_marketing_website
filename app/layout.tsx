@@ -24,7 +24,11 @@ export const metadata: Metadata = {
   description:
     "ShockTalk is a culturally tailored telemental health platform for Indigenous peoples.",
   icons: {
-    icon: "/icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "100x100" },
+    ],
+    apple: [{ url: "/icon.png", sizes: "100x100", type: "image/png" }],
   },
 };
 
