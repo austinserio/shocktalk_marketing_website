@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents / partialPrefetching aren't fully supported on
+  // @opennextjs/cloudflare yet and hang the Worker at request time.
   redirects() {
     return [
       { source: "/group-events", destination: "/how-it-works", permanent: true },
@@ -21,3 +21,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
