@@ -31,8 +31,14 @@ export default function HomePage() {
               Indigenous peoples.
             </p>
             <p>
-              We’re glad you found us! ShockTalk is live on the App Store.
-              Providers now available in New York State.
+              We’re glad you found us! ShockTalk is live on the{" "}
+              <a href={site.appStoreUrl}>App Store</a> and{" "}
+              <a href={site.playStoreUrl}>Google Play</a>. Providers now
+              available in New York State.
+            </p>
+            <p>
+              Meet one-to-one with an Indigenous provider, or join a peer
+              support group and sign up for the sessions that fit your week.
             </p>
           </ImageCard>
         </Block>

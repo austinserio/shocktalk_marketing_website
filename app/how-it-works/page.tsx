@@ -28,7 +28,7 @@ const section = fluidSection({
       desktop: { row: 6, col: 11, cols: 6, z: 5 },
       mobile: { row: 18, col: 1, cols: 8, z: 5 },
     }),
-    place(text("<p class=\"sqsrte-small\">Get started by downloading and installing ShockTalk from the App Store <a href=\"https://apps.apple.com/us/app/shocktalk/id6762379954\" target=\"_blank\">(tap here to get started!)</a>.</p>"), {
+    place(text("<p class=\"sqsrte-small\">Get started by downloading and installing ShockTalk from the <a href=\"https://apps.apple.com/us/app/shocktalk/id6762379954\" target=\"_blank\">App Store</a> or <a href=\"https://play.google.com/store/apps/details?id=com.austinserio.shocktalkmobile&hl=en_US\" target=\"_blank\">Google Play</a>.</p>"), {
       desktop: { row: 7, col: 11, cols: 6, rows: 2, z: 6 },
       mobile: { row: 19, col: 1, cols: 8, rows: 3, z: 6 },
     }),

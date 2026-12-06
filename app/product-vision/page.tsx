@@ -126,11 +126,16 @@ export default function ProductVisionPage() {
       </Section>
 
       <CtaBand
-        heading="ShockTalk is now live on iOS!"
+        heading="ShockTalk is now live on iOS and Android!"
         action={
-          <Button href={site.appStoreUrl} size="large">
-            download
-          </Button>
+          <div className="flex flex-wrap justify-center gap-classic">
+            <Button href={site.appStoreUrl} size="large">
+              app store
+            </Button>
+            <Button href={site.playStoreUrl} size="large">
+              google play
+            </Button>
+          </div>
         }
       />
     </>
