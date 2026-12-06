@@ -1,0 +1,24 @@
+{
+  "websiteTitle": "ShockTalk",
+  "createdOn": "2020-11-30",
+  "exportedAt": "2026-12-01T17:07:13.610Z",
+  "rangeStart": "2020-11-30",
+  "rangeEnd": "2026-12-01",
+  "currency": "USD",
+  "totals": {
+    "traffic": {
+      "visits": 7731,
+      "visitors": 6892,
+      "views": 11496,
+      "bounceRate": 0.7476
+    },
+    "geoVisits": 7739,
+    "contentViews": 11528,
+    "sales": {
+      "revenue": 0,
+      "orders": 0,
+      "units": 0,
+      "visits": 7734
+    }
+  }
+}

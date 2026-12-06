@@ -1,0 +1,102 @@
+﻿country,country_code,visits
+United States,US,5944
+Canada,CA,411
+India,IN,175
+China,CN,165
+United Kingdom,GB,143
+Germany,DE,122
+Switzerland,CH,74
+Netherlands,NL,62
+Russia,RU,47
+Pakistan,PK,36
+Bangladesh,BD,35
+Australia,AU,32
+France,FR,32
+Philippines,PH,30
+Mexico,MX,23
+Brazil,BR,22
+Japan,JP,22
+New Zealand,NZ,21
+Norway,NO,19
+Spain,ES,18
+Ireland,IE,15
+Indonesia,ID,14
+Poland,PL,14
+Sweden,SE,13
+Singapore,SG,13
+Ukraine,UA,12
+Vietnam,VN,10
+Portugal,PT,9
+Belarus,BY,8
+Czechia,CZ,8
+Turkey,TR,8
+Italy,IT,7
+Serbia,RS,7
+United Arab Emirates,AE,6
+Argentina,AR,6
+Belgium,BE,6
+Hashemite Kingdom of Jordan,JO,6
+Nigeria,NG,6
+Thailand,TH,6
+Uganda,UG,6
+Denmark,DK,4
+Hong Kong,HK,4
+Republic of Lithuania,LT,4
+Luxembourg,LU,4
+Malaysia,MY,4
+Romania,RO,4
+Chile,CL,3
+Colombia,CO,3
+Greece,GR,3
+Iran,IR,3
+Republic of Korea,KR,3
+Morocco,MA,3
+Macedonia,MK,3
+Nepal,NP,3
+Saudi Arabia,SA,3
+Zambia,ZM,3
+Bulgaria,BG,2
+Bahrain,BH,2
+Belize,BZ,2
+Ivory Coast,CI,2
+Egypt,EG,2
+Ghana,GH,2
+Guinea,GN,2
+Hungary,HU,2
+Israel,IL,2
+Iraq,IQ,2
+Lebanon,LB,2
+Latvia,LV,2
+New Caledonia,NC,2
+Peru,PE,2
+Tunisia,TN,2
+Taiwan,TW,2
+Venezuela,VE,2
+Zimbabwe,ZW,2
+Albania,AL,1
+Armenia,AM,1
+Austria,AT,1
+Bosnia and Herzegovina,BA,1
+Bolivia,BO,1
+Costa Rica,CR,1
+Cyprus,CY,1
+Dominica,DM,1
+Dominican Republic,DO,1
+Algeria,DZ,1
+Ecuador,EC,1
+Finland,FI,1
+Georgia,GE,1
+Gibraltar,GI,1
+Guatemala,GT,1
+Honduras,HN,1
+Jamaica,JM,1
+Kenya,KE,1
+Cayman Islands,KY,1
+Sri Lanka,LK,1
+Republic of Moldova,MD,1
+Northern Mariana Islands,MP,1
+Panama,PA,1
+Qatar,QA,1
+Rwanda,RW,1
+Others,Others,3
+Unknown,,8

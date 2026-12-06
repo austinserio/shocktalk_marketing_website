@@ -1,0 +1,40 @@
+﻿page,path,views,avg_time_on_page_sec,bounce_rate,exit_rate
+welcome,/,7198,78.5,0.7386,0.7088
+team,/team,1346,115.3,0.7426,0.5453
+product vision,/product-vision,848,100.6,0.837,0.5778
+beta preview,/beta-preview,460,104.4,0.8901,0.55
+waitlist,/pilot,374,151.1,0.7448,0.6952
+Sign Up,/sign-up,312,123.9,0.8235,0.5513
+Shyanne Ninham,/shyanne-ninham,165,208.7,0.8551,0.8061
+Marianne Almero,/marianne-almero,158,236.6,0.8108,0.7342
+Mallory Sprague,/mallory-sprague,99,252.4,0.7321,0.6566
+Informed Consent,/informed-consent,98,244.7,0.7846,0.6531
+Kawennake Michelle Smoke,/kawennake-michelle-smoke,83,185.5,0.6739,0.5542
+Montgomery Lyons,/montgomery-lyons,55,156.2,0.6286,0.5818
+how it works,/group-events,53,47.5,0.7333,0.4151
+provider profile v1.6.1,/provider-1,50,267.8,0.6071,0.56
+Shelby Remillard,/shelby-remillard,47,137.8,0.4091,0.4043
+pricing,/pricing,43,28.9,1,0.814
+Support,/support,18,252.6,0.9333,0.8333
+Sign Up II,/sign-up-ii,17,207.6,0,0.1176
+pilot signup,/pilot-signup,12,470.3,0,0.4167
+provider profile v1 (Copy),/member-areas-2-1,9,5.1,1,0.8889
+Sign Up (Copy),/sign-up-1,8,76.5,0,0
+Aiyana Smith,/aiyana-smith,7,69.7,0.7143,0.7143
+Denise Serrato,/denise-serrato,7,0.1,1,0.8571
+provider profile v1.6,/provider-profile-v16,7,0.0,1,1
+Joicy Salgado,/joicy-salgado,6,1.0,1,0.8333
+provider profile v1.5,/provider-profile-v2,6,0.0,1,0.8333
+pilot signup (backup - 9/1/22),/pilot-1,5,0.1,1,0.8
+welcome,/welcome,5,0.1,1,0.8
+pilot signup (old),/pilot-2,4,0.0,1,0.75
+General 1,/general-1,3,0.0,1,1
+pricing (with testimonials),/pricing-1,3,0.0,1,1
+Account Deletion,/account-deletion,2,0.0,1,1
+General 3,/general-3,2,75.1,0,0
+Informed Consent (Copy),/informed-consent-1,2,0.0,1,1
+Terms of Service,/terms-of-service,2,0.0,1,1
+team,/about,2,0.0,1,1
+Gallery 3,/gallery-3,1,0.0,0,1
+New Page,/embed-test,1,0.0,1,1
+sign up,/home-1,1,0.0,0,1

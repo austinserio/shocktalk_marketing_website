@@ -1,0 +1,19 @@
+﻿dimension,name,visits
+device,Desktop,5555
+device,Mobile,2141
+device,Tablet,35
+source,Direct,3956
+source,Google,1448
+source,urbanindigenouscollective.org,990
+source,Facebook,288
+source,Others,1049
+os,Windows,2408
+os,macOS,2376
+os,iOS,1685
+os,Linux,497
+os,Others,771
+browser,Chrome,3955
+browser,Mobile Safari,970
+browser,Safari,840
+browser,Chrome Mobile,574
+browser,Others,1398
