@@ -18,3 +18,5 @@ export { MacbookFrame, WindowFrame } from "./MacbookFrame";
 export { PortalPreview, type PortalView } from "./PortalPreview";
 // The FAQ accordion works anywhere — inside a classic Block as well as a Fluid section.
 export { Accordion } from "@/components/fluid/Accordion";
+export { IconDisc } from "./IconDisc";
+export { Feature } from "./Feature";

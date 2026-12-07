@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { faClipboardList, faPeopleGroup } from "@fortawesome/free-solid-svg-icons";
 import { FluidSection } from "@/components/fluid/FluidSection";
 import { ListSection, type ListItem } from "@/components/ListSection";
 import {
@@ -8,6 +9,7 @@ import {
   ClassicLayout,
   Actions,
   CtaBand,
+  Feature,
   GalleryReel,
   MacbookFrame,
   PortalPreview,
@@ -287,6 +289,16 @@ export default function StyleGuidePage() {
             <MacbookFrame label="Style guide: MacBook frame with the portal overview">
               <PortalPreview view="overview" />
             </MacbookFrame>
+          </Block>
+          <Block span={6}>
+            <Feature icon={faPeopleGroup} title="Feature: icon, title, text">
+              <p>Gold IconDisc from the provider portal, then an h4 and one or two short sentences.</p>
+            </Feature>
+          </Block>
+          <Block span={6}>
+            <Feature icon={faClipboardList} title="Four at most per grid">
+              <p>2 × 2 with span 6, or three across with span 4.</p>
+            </Feature>
           </Block>
           <Block span={6}>
             <WindowFrame label="Style guide: window frame with the survey view">

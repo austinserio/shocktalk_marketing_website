@@ -541,6 +541,46 @@
 /* ---------- 6. Device frames and portal previews ---------- */
 
 @layer components {
+  /* Feature icon on the provider portal's gold disc (components/ui/IconDisc.tsx).
+     Gradient = portal tailwind gold.hi → gold → gold.lo. */
+  .icon-disc {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, #f5c94b, #ffd700, #f2a321);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(242, 163, 33, 0.18);
+  }
+
+  .icon-disc--md {
+    width: 56px;
+    height: 56px;
+  }
+
+  .icon-disc--md svg {
+    height: 26px;
+    width: auto;
+  }
+
+  .icon-disc--sm {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-disc--sm svg {
+    height: 16px;
+    width: auto;
+  }
+
+  /* Feature grid item: icon disc, then title and text (components/ui/Feature.tsx). */
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
   /* Gap between a text block and the button under it (components/ui/Actions.tsx) */
   .actions {
     margin-top: 2.5rem;

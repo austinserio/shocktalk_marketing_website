@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import {
+  faBuilding,
+  faClipboardList,
+  faFileCircleCheck,
+  faPeopleGroup,
+} from "@fortawesome/free-solid-svg-icons";
+import {
   Actions,
   Block,
   Button,
   ClassicLayout,
   CtaBand,
+  Feature,
   Heading,
   MacbookFrame,
   PortalPreview,
@@ -29,18 +36,22 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   {
+    icon: faBuilding,
     title: "Your clinic, your brand",
     body: "Add your clinic’s logo so members recognize you when they find your groups.",
   },
   {
+    icon: faPeopleGroup,
     title: "Group sessions in one place",
     body: "Facilitators edit and manage their group sessions from the portal, and co-facilitators can help run them.",
   },
   {
+    icon: faClipboardList,
     title: "Surveys you build yourself",
     body: "Create intake and feedback surveys, then read the responses by summary, by question or by person.",
   },
   {
+    icon: faFileCircleCheck,
     title: "No repeat paperwork",
     body: "Bring in intake answers people already gave you, so returning members don’t fill out the same form twice.",
   },
@@ -90,10 +101,9 @@ export default function ClinicsPage() {
           </Block>
           {FEATURES.map((feature) => (
             <Block key={feature.title} span={6}>
-              <Prose>
-                <h4>{feature.title}</h4>
+              <Feature icon={feature.icon} title={feature.title}>
                 <p>{feature.body}</p>
-              </Prose>
+              </Feature>
             </Block>
           ))}
         </ClassicLayout>
