@@ -1,0 +1,79 @@
+name: Preview
+
+# Every pull request gets its own shareable preview of the site:
+#   https://pr-<number>-shocktalk-marketing-website.austin-504.workers.dev
+# It uploads a new Worker *version* with a preview alias. Nothing is deployed:
+# shocktalk.io keeps serving the version the Deploy workflow put live from main.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR number to (re)build a preview for"
+        required: true
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Forks get no secrets; only same-repo branches can upload.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/head', inputs.pr) || '' }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Design system check
+        run: npm run check:design
+
+      - name: Upload preview version
+        id: upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx opennextjs-cloudflare build
+          npx opennextjs-cloudflare upload --preview-alias "pr-$PR" \
+            --message "pr-$PR-$(git rev-parse --short HEAD)" | tee upload.log
+          # (opennextjs-cloudflare hands these flags to a shell unquoted: keep values free of spaces.)
+          url=$(grep -oE "https://pr-$PR-[a-z0-9.-]+\.workers\.dev" upload.log | head -1)
+          [ -n "$url" ] || url="https://pr-$PR-shocktalk-marketing-website.austin-504.workers.dev"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment the preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.upload.outputs.url }}
+        run: |
+          body="**Preview:** $URL
+
+          Built from $(git rev-parse --short HEAD). Updates on every push to this PR. Not indexed by search engines; shocktalk.io is unchanged until this PR is merged.
+          <!-- shocktalk-preview -->"
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+            --jq '[.[] | select(.body | contains("<!-- shocktalk-preview -->")) | .id] | first // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body" >/dev/null
+          else
+            gh pr comment "$PR" --repo "${{ github.repository }}" --body "$body"
+          fi

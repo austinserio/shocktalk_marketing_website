@@ -18,6 +18,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Previews and deploys
+
+- **Every pull request gets a preview** anyone can open: `https://pr-<number>-shocktalk-marketing-website.austin-504.workers.dev`. The Preview workflow (`.github/workflows/preview.yml`) builds it a few minutes after each push and comments the link on the PR. It uploads a Worker *version* with a preview alias and deploys nothing, so shocktalk.io is unaffected. Previews send `X-Robots-Tag: noindex`, and the contact form on a preview sends real email. To rebuild one by hand, run the Preview workflow with the PR number.
+- **Merging to `main` deploys shocktalk.io** (Deploy workflow).
+
 ## Pages
 
 | Route | Source |
