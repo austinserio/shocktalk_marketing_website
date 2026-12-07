@@ -620,6 +620,12 @@
     container-type: inline-size;
   }
 
+  /* A real portal screenshot fills the display; anchored top so the page header is always in view. */
+  .macbook__shot {
+    object-fit: cover;
+    object-position: top;
+  }
+
   .macbook__frame {
     position: absolute;
     inset: 0;

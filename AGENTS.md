@@ -71,10 +71,10 @@ All shared components are in `components/ui` (import from `@/components/ui`):
 - **`<ListSection preset="profiles|cards" items title first>`** (`components/ListSection.tsx`): the 3-column list section. `profiles` is Team's portrait photos; `cards` is Product Vision's image/title/text/button cards. Individual measurements can be overridden as props.
 - **`<Feature icon title>`** with one or two short paragraphs: a feature-grid item. Gold `IconDisc`, then an `h4` title, then the text, with the spacing built in. Put each in `<Block span={6}>` (2 × 2) or `<Block span={4}>` (3 across).
 - **`<IconDisc icon size="md|sm">`**: a Font Awesome Free Solid glyph (`@fortawesome/free-solid-svg-icons`, e.g. `faPeopleGroup`) on the provider portal's gold disc: 56px round, gradient #F5C94B → #FFD700 → #F2A321, white 26px glyph. It's the same treatment the portal uses for group and event icons, so the site and the product match. Inline SVG, no icon font.
-- **`<MacbookFrame label priority>`** with a child: a realistic MacBook Pro 14 (`public/images/devices/macbook-pro-14.png`, from Alexander Greene's Figma Community mockup) with the child behind its display. For web and portal views.
+- **`<MacbookFrame label screenshot priority>`**: a realistic MacBook Pro 14 (`public/images/devices/macbook-pro-14.png`, from Alexander Greene's Figma Community mockup) showing `screenshot` (or a child, as a fallback) behind its display. For web and portal views.
 - **`<PhoneShot src alt width height priority>`**: a framed phone screenshot (`public/images/ios-*.png`), centered at phone size. The app visual in a product-page hero or spotlight.
 - **`<WindowFrame label>`** with a child: a plain browser window for a single feature view.
-- **`<PortalPreview view="overview|branding|groups|surveys|intake">`**: an illustration of the provider portal with placeholder data only. Goes inside either frame. Never put real portal screenshots or member data on the site.
+- **`<PortalPreview view="overview|branding|groups|surveys|intake">`**: a drawn illustration of the provider portal. Only a fallback, for when no approved screenshot shows the feature.
 - **`<Actions>`**: the button row under a text block (2.5rem above it).
 - **`<FluidSection data first background>`** (`@/components/fluid/FluidSection`): renders a Fluid Engine section built with `lib/fluid.ts`. Its block content is text, image, button, accordion, marquee or the support form.
 
@@ -93,8 +93,9 @@ New pages had all the right pieces and still felt crowded, cramped and flat at o
 5. **Close** with `<CtaBand>`, never a one-off band.
 6. **Same column for content sections:** use `ClassicLayout width="medium"` after the hero so left edges line up.
 7. **Spacing:** the hero gets `paddingBottom="sm"`; content sections get `padding="md"`. Don't stack two `lg` paddings, which leaves dead gaps.
-8. **Avoid:** several small screenshots or previews on one page, long paragraphs (break them up or cut them), numbered labels standing in for icons, and empty-looking device screens (fill a preview so it looks in use).
-9. **Look before you ship:** at 1440 and 375, ask what you see first, whether each section has exactly one focal point, whether anything looks crowded or empty, and whether phones read text before visuals.
+8. **Real screenshots over drawings:** use approved screenshots from the capture library: portal shots in `MacbookFrame screenshot=…`, app shots as phone images. They're captured from the synthetic marketing seed (fictional people only) and approved by a person in Slack. Save them under `public/images/screens/<device>/<id>.png`. Never use a screenshot that wasn't approved, and never one of production or real data.
+9. **Avoid:** several small screenshots or previews on one page, long paragraphs (break them up or cut them), numbered labels standing in for icons, and empty-looking device screens (fill a preview so it looks in use).
+10. **Look before you ship:** at 1440 and 375, ask what you see first, whether each section has exactly one focal point, whether anything looks crowded or empty, and whether phones read text before visuals.
 
 ## Common sections (house style for new pages)
 
