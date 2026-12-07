@@ -69,12 +69,35 @@ All shared components are in `components/ui` (import from `@/components/ui`):
 - **`<ImageCard image title action imageSide>`** with paragraph children: the home-page card (image one side, caption the other, stacked on phones).
 - **`<GalleryReel images height>`**: an edge-to-edge image strip at a fixed vh height, with the first image centred.
 - **`<ListSection preset="profiles|cards" items title first>`** (`components/ListSection.tsx`): the 3-column list section. `profiles` is Team's portrait photos; `cards` is Product Vision's image/title/text/button cards. Individual measurements can be overridden as props.
+- **`<Feature icon title>`** with one or two short paragraphs: a feature-grid item. Gold `IconDisc`, then an `h4` title, then the text, with the spacing built in. Put each in `<Block span={6}>` (2 × 2) or `<Block span={4}>` (3 across).
+- **`<IconDisc icon size="md|sm">`**: a Font Awesome Free Solid glyph (`@fortawesome/free-solid-svg-icons`, e.g. `faPeopleGroup`) on the provider portal's gold disc: 56px round, gradient #F5C94B → #FFD700 → #F2A321, white 26px glyph. It's the same treatment the portal uses for group and event icons, so the site and the product match. Inline SVG, no icon font.
+- **`<MacbookFrame label priority>`** with a child: a realistic MacBook Pro 14 (`public/images/devices/macbook-pro-14.png`, from Alexander Greene's Figma Community mockup) with the child behind its display. For web and portal views.
+- **`<WindowFrame label>`** with a child: a plain browser window for a single feature view.
+- **`<PortalPreview view="overview|branding|groups|surveys|intake">`**: an illustration of the provider portal with placeholder data only. Goes inside either frame. Never put real portal screenshots or member data on the site.
+- **`<Actions>`**: the button row under a text block (2.5rem above it).
 - **`<FluidSection data first background>`** (`@/components/fluid/FluidSection`): renders a Fluid Engine section built with `lib/fluid.ts`. Its block content is text, image, button, accordion, marquee or the support form.
+
+## Page composition: hierarchy first
+
+New pages had all the right pieces and still felt crowded, cramped and flat at once, because everything had the same weight. What fixed it was hierarchy. `app/clinics/page.tsx` is the reference product page; copy its shape.
+
+1. **One message and one focal point per section.** If two things compete for attention in a section, cut or demote one.
+2. **Hero:** a centered narrow block with an eyebrow (`<p className="text-accent">`, lowercase, 1–3 words), an `h2` of at most ~7 words, one `text-large` line, and one button (`<Actions>`). Then the visual on its own row, large, in a `medium` layout: a device frame (`MacbookFrame` for web and portal, a phone image for the app). The visual carries the hero, not paragraphs.
+3. **Features:** at most four `Feature`s in a 2 × 2 grid (or three across), each with an icon, a title of about 5 words and one or two short sentences. No screenshots or previews inside the grid.
+4. **Spotlight:** at most one per page, for the newest or most important thing: text in `<Block span={5}>` and the visual in `<Block span={7}>`. Text comes first in the markup, so phones read text then visual.
+5. **Close** with `<CtaBand>`, never a one-off band.
+6. **Same column for content sections:** use `ClassicLayout width="medium"` after the hero so left edges line up.
+7. **Spacing:** the hero gets `paddingBottom="sm"`; content sections get `padding="md"`. Don't stack two `lg` paddings, which leaves dead gaps.
+8. **Avoid:** several small screenshots or previews on one page, long paragraphs (break them up or cut them), numbered labels standing in for icons, and empty-looking device screens (fill a preview so it looks in use).
+9. **Look before you ship:** at 1440 and 375, ask what you see first, whether each section has exactly one focal point, whether anything looks crowded or empty, and whether phones read text before visuals.
 
 ## Common sections (house style for new pages)
 
 | Section | Build it with |
 | --- | --- |
+| Product page hero | Centered `<ClassicLayout width="narrow">` block (eyebrow, `h2`, `text-large` line, `<Actions>` button), `<Spacer />`, then `<ClassicLayout width="medium">` with `<Reveal><MacbookFrame priority>…</MacbookFrame></Reveal>` (`app/clinics/page.tsx`) |
+| Feature grid with icons | `<ClassicLayout width="medium">`, `<Block flush="top"><Heading level={2}>`, then `<Block span={6}><Feature icon={…} title="…"><p>…</p></Feature></Block>` per item (at most 4) |
+| Spotlight (one per page) | `<ClassicLayout width="medium">` with text in `<Block span={5}>` (eyebrow, `h3`, short paragraph) and the visual in `<Block span={7}>` |
 | Hero with an app screenshot | `<Section first inset height="medium"><ClassicLayout><Block flush="y"><ImageCard … />` (`app/page.tsx`) |
 | Steps or feature columns | `<Section inset height="small"><ClassicLayout>`, then `<Block flush="top"><Heading level={2}>` and one `<Block span={4}>` per item containing `<Prose><h4>title</h4><p>…</p></Prose>` |
 | Image + title + text cards | `<ListSection preset="cards">`, or `preset="profiles"` for people |

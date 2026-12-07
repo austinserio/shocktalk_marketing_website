@@ -538,6 +538,224 @@
   }
 }
 
+/* ---------- 6. Device frames and portal previews ---------- */
+
+@layer components {
+  /* Feature icon on the provider portal's gold disc (components/ui/IconDisc.tsx).
+     Gradient = portal tailwind gold.hi → gold → gold.lo. */
+  .icon-disc {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, #f5c94b, #ffd700, #f2a321);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(242, 163, 33, 0.18);
+  }
+
+  .icon-disc--md {
+    width: 56px;
+    height: 56px;
+  }
+
+  .icon-disc--md svg {
+    height: 26px;
+    width: auto;
+  }
+
+  .icon-disc--sm {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-disc--sm svg {
+    height: 16px;
+    width: auto;
+  }
+
+  /* Feature grid item: icon disc, then title and text (components/ui/Feature.tsx). */
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  /* Gap between a text block and the button under it (components/ui/Actions.tsx) */
+  .actions {
+    margin-top: 2.5rem;
+  }
+
+  /* MacBook Pro 14 frame image with the content behind its cut-out display (components/ui/MacbookFrame.tsx).
+     Display box from the Figma frame: 124.5, 18, 967 x 628 of 1216 x 735. */
+  .macbook {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1216 / 735;
+  }
+
+  .macbook__screen {
+    position: absolute;
+    left: 10.24%;
+    top: 2.45%;
+    width: 79.52%;
+    height: 85.44%;
+    overflow: hidden;
+    border-radius: 0.6% / 1%;
+    background: #0e0e10;
+    container-type: inline-size;
+  }
+
+  .macbook__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* The portal mock scales with the laptop instead of staying at 11px. */
+  .macbook .portal {
+    font-size: clamp(7px, 1.55cqi, 15px);
+  }
+
+
+  /* Browser-style window around a single feature preview */
+  .window {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #0e0e10;
+    box-shadow: 0 0 0 1px #3a3a3c;
+  }
+
+  .window__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #1c1c1e;
+  }
+
+  .window__bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #48484a;
+  }
+
+  /* Illustrative portal UI (components/ui/PortalPreview.tsx). Placeholder content only. */
+  .portal {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    height: 100%;
+    min-height: 200px;
+    color: #f2f2f7;
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .portal__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 10px;
+    background: #161618;
+  }
+
+  .portal__nav span {
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #a8a6a1;
+  }
+
+  .portal__nav span[data-on] {
+    background: rgba(237, 170, 60, 0.18);
+    color: var(--accent);
+  }
+
+  .portal__main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .portal__title {
+    font-family: var(--font-jost), sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .portal__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .portal__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .portal__bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* In a card (a column), a bar keeps its 8px height instead of flexing to 0. */
+  .portal__card > .portal__bar {
+    flex: none;
+  }
+
+  .portal__row--split > :first-child {
+    flex: 1;
+  }
+
+  .portal__dim {
+    color: #a8a6a1;
+  }
+
+  .portal__bar > b {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+
+  .portal__logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px dashed #a8a6a1;
+    color: #a8a6a1;
+  }
+
+  .portal__pill {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(237, 170, 60, 0.2);
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  .portal__btn {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+}
+
 
 
 
