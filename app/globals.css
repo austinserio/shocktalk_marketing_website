@@ -538,6 +538,189 @@
   }
 }
 
+/* ---------- 6. Device frames and portal previews ---------- */
+
+@layer components {
+  /* Gap between a text block and the button under it (components/ui/Actions.tsx) */
+  .actions {
+    margin-top: 2.5rem;
+  }
+
+  /* MacBook: lid with screen bezel, then a hinge base (components/ui/MacbookFrame.tsx) */
+  .macbook {
+    width: 100%;
+  }
+
+  .macbook__lid {
+    position: relative;
+    border-radius: 18px 18px 6px 6px;
+    background: #1c1c1e;
+    padding: 2.2% 2.2% 2.6%;
+    box-shadow: inset 0 0 0 2px #3a3a3c;
+  }
+
+  .macbook__camera {
+    position: absolute;
+    top: 1.1%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #3a3a3c;
+  }
+
+  .macbook__screen {
+    overflow: hidden;
+    border-radius: 6px;
+    background: #0e0e10;
+    aspect-ratio: 16 / 10;
+    min-height: 240px; /* keeps the preview whole on phones */
+  }
+
+  .macbook__base {
+    position: relative;
+    height: 14px;
+    margin: 0 -4%;
+    border-radius: 2px 2px 14px 14px;
+    background: linear-gradient(#d9d9dc, #9a9a9f);
+  }
+
+  .macbook__base::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16%;
+    height: 6px;
+    transform: translateX(-50%);
+    border-radius: 0 0 8px 8px;
+    background: #7c7c82;
+  }
+
+  /* Browser-style window around a single feature preview */
+  .window {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #0e0e10;
+    box-shadow: 0 0 0 1px #3a3a3c;
+  }
+
+  .window__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #1c1c1e;
+  }
+
+  .window__bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #48484a;
+  }
+
+  /* Illustrative portal UI (components/ui/PortalPreview.tsx). Placeholder content only. */
+  .portal {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    height: 100%;
+    min-height: 200px;
+    color: #f2f2f7;
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .portal__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 10px;
+    background: #161618;
+  }
+
+  .portal__nav span {
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #a8a6a1;
+  }
+
+  .portal__nav span[data-on] {
+    background: rgba(237, 170, 60, 0.18);
+    color: var(--accent);
+  }
+
+  .portal__main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .portal__title {
+    font-family: var(--font-jost), sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .portal__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .portal__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .portal__bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .portal__bar > b {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+
+  .portal__logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px dashed #a8a6a1;
+    color: #a8a6a1;
+  }
+
+  .portal__pill {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(237, 170, 60, 0.2);
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  .portal__btn {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+}
+
 
 
 
