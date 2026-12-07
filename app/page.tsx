@@ -37,6 +37,7 @@ export default function HomePage() {
               available in New York State.
             </p>
             <p>
+              ShockTalk is now free to join: no subscription, no monthly fee.
               Meet one-to-one with an Indigenous provider, or join a peer
               support group and sign up for the sessions that fit your week.
             </p>
