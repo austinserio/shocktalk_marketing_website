@@ -11,6 +11,12 @@ export type PortalView =
   | "intake";
 
 const NAV = ["Overview", "Clinic", "Groups", "Surveys", "Members"];
+/* Generic, fictional sessions for the overview (no programs, nations or people). */
+const WEEK: Array<[string, string, string]> = [
+  ["Peer support group", "Tue 6:00", "8 of 12 seats"],
+  ["Parents group", "Thu 5:30", "Full"],
+  ["Youth group", "Sat 11:00", "5 of 10 seats"],
+];
 const ON: Record<PortalView, string> = {
   overview: "Overview",
   branding: "Clinic",
@@ -71,6 +77,16 @@ export function PortalPreview({ view }: { view: PortalView }) {
               <div className="portal__bar">
                 <b className="w-4/5" />
               </div>
+            </div>
+            <div className="portal__title">This week</div>
+            <div className="portal__card">
+              {WEEK.map(([group, day, seats]) => (
+                <div key={group} className="portal__row portal__row--split">
+                  <span>{group}</span>
+                  <span className="portal__dim">{day}</span>
+                  <span className="portal__pill">{seats}</span>
+                </div>
+              ))}
             </div>
           </>
         )}

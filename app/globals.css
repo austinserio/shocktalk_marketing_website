@@ -546,57 +546,39 @@
     margin-top: 2.5rem;
   }
 
-  /* MacBook: lid with screen bezel, then a hinge base (components/ui/MacbookFrame.tsx) */
+  /* MacBook Pro 14 frame image with the content behind its cut-out display (components/ui/MacbookFrame.tsx).
+     Display box from the Figma frame: 124.5, 18, 967 x 628 of 1216 x 735. */
   .macbook {
-    width: 100%;
-  }
-
-  .macbook__lid {
     position: relative;
-    border-radius: 18px 18px 6px 6px;
-    background: #1c1c1e;
-    padding: 2.2% 2.2% 2.6%;
-    box-shadow: inset 0 0 0 2px #3a3a3c;
-  }
-
-  .macbook__camera {
-    position: absolute;
-    top: 1.1%;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: #3a3a3c;
+    width: 100%;
+    aspect-ratio: 1216 / 735;
   }
 
   .macbook__screen {
-    overflow: hidden;
-    border-radius: 6px;
-    background: #0e0e10;
-    aspect-ratio: 16 / 10;
-    min-height: 240px; /* keeps the preview whole on phones */
-  }
-
-  .macbook__base {
-    position: relative;
-    height: 14px;
-    margin: 0 -4%;
-    border-radius: 2px 2px 14px 14px;
-    background: linear-gradient(#d9d9dc, #9a9a9f);
-  }
-
-  .macbook__base::after {
-    content: "";
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: 16%;
-    height: 6px;
-    transform: translateX(-50%);
-    border-radius: 0 0 8px 8px;
-    background: #7c7c82;
+    left: 10.24%;
+    top: 2.45%;
+    width: 79.52%;
+    height: 85.44%;
+    overflow: hidden;
+    border-radius: 0.6% / 1%;
+    background: #0e0e10;
+    container-type: inline-size;
   }
+
+  .macbook__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* The portal mock scales with the laptop instead of staying at 11px. */
+  .macbook .portal {
+    font-size: clamp(7px, 1.55cqi, 15px);
+  }
+
 
   /* Browser-style window around a single feature preview */
   .window {
@@ -685,6 +667,19 @@
     height: 8px;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* In a card (a column), a bar keeps its 8px height instead of flexing to 0. */
+  .portal__card > .portal__bar {
+    flex: none;
+  }
+
+  .portal__row--split > :first-child {
+    flex: 1;
+  }
+
+  .portal__dim {
+    color: #a8a6a1;
   }
 
   .portal__bar > b {

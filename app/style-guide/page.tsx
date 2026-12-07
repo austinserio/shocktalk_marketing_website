@@ -6,8 +6,12 @@ import {
   Block,
   Button,
   ClassicLayout,
+  Actions,
   CtaBand,
   GalleryReel,
+  MacbookFrame,
+  PortalPreview,
+  WindowFrame,
   Heading,
   ImageCard,
   Prose,
@@ -260,6 +264,41 @@ export default function StyleGuidePage() {
 
       <Section>
         <GalleryReel images={REEL} />
+      </Section>
+
+      <Section inset height="small">
+        <ClassicLayout>
+          <Block span={5} flush="top">
+            <Prose>
+              <h3>Device frames</h3>
+              <p>
+                <code>MacbookFrame</code> puts its children behind the display of a
+                MacBook Pro 14 (frame from &ldquo;Realistic MacBook Pro 14 mockup&rdquo;
+                by Alexander Greene, Figma Community). <code>WindowFrame</code> is a
+                browser window for a single feature. <code>PortalPreview</code> is an
+                illustration of the provider portal (placeholder data only) for either.
+              </p>
+            </Prose>
+            <Actions>
+              <Button href={site.providerPortalUrl}>Actions: spaced button row</Button>
+            </Actions>
+          </Block>
+          <Block span={7} flush="top">
+            <MacbookFrame label="Style guide: MacBook frame with the portal overview">
+              <PortalPreview view="overview" />
+            </MacbookFrame>
+          </Block>
+          <Block span={6}>
+            <WindowFrame label="Style guide: window frame with the survey view">
+              <PortalPreview view="surveys" />
+            </WindowFrame>
+          </Block>
+          <Block span={6}>
+            <WindowFrame label="Style guide: window frame with the groups view">
+              <PortalPreview view="groups" />
+            </WindowFrame>
+          </Block>
+        </ClassicLayout>
       </Section>
 
       <CtaBand
