@@ -55,7 +55,7 @@
     "mjc": "flex-start",
     "djc": "flex-start",
     "kind": "text",
-    "html": "<p>Free to join: no subscription, no monthly fee. Get anytime access to our growing network of Indigenous clinicians supported by HIPAA compliant telehealth and messaging services, plus peer support groups and community events. Traditional facilitators, trained peers and elders are coming soon.<br></p><p><strong>Now available in so-called “New York State”</strong></p>"
+    "html": "<p>Free to join: no subscription, no monthly fee. Get anytime access to our growing network of Indigenous clinicians supported by HIPAA compliant telehealth and messaging services, plus peer support groups and community events. Peer supporters, traditional healers and Elders are joining the network too.<br></p><p><strong>Now available in so-called “New York State”</strong></p>"
    },
    {
     "m": "26/2/28/10",
@@ -77,7 +77,7 @@
     "mjc": "flex-start",
     "djc": "flex-start",
     "kind": "text",
-    "html": "<p>✓ Anytime access to our growing network of Indigenous clinicians</p><p>✓ Engage with providers over HIPAA compliant video, over the phone, or in person</p><p>✓ Secure communication with your provider through HIPAA compliant messaging</p><p>✓ Peer support groups and community events, with upcoming traditional facilitators, peer providers and elders, all included free</p>"
+    "html": "<p>✓ Anytime access to our growing network of Indigenous clinicians</p><p>✓ Engage with providers over HIPAA compliant video, over the phone, or in person</p><p>✓ Secure communication with your provider through HIPAA compliant messaging</p><p>✓ Peer support groups and community events, plus peer supporters, traditional healers and Elders</p>"
    }
   ]
  },
@@ -150,7 +150,7 @@
     "mjc": "flex-start",
     "djc": "flex-end",
     "kind": "text",
-    "html": "<p class=\"sqsrte-small\">A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+    "html": "<p class=\"sqsrte-small\">A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. Our network includes Indigenous clinicians and now welcomes peer supporters, traditional healers and Elders as culturally tailored providers.</p>"
    },
    {
     "m": "22/2/31/10",
@@ -249,7 +249,7 @@
     "mjc": "flex-start",
     "djc": "flex-end",
     "kind": "text",
-    "html": "<p class=\"sqsrte-small\">Peer support groups and community events are now live in the app. Next, we plan to add traditional healers, trained peers and elders to our provider network, along with a culturally tailored matching algorithm.</p>"
+    "html": "<p class=\"sqsrte-small\">Peer support groups and community events are now live in the app. Our provider network now welcomes peer supporters, traditional healers and Elders. Next, we plan to add a culturally tailored matching algorithm.</p>"
    }
   ]
  },
@@ -369,11 +369,11 @@
     "items": [
      {
       "q": "What's included with a membership?",
-      "a": "<p>A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+      "a": "<p>A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. Our network includes Indigenous clinicians and now welcomes peer supporters, traditional healers and Elders as culturally tailored providers.</p>"
      },
      {
       "q": "When are new features arriving?",
-      "a": "<p>ShockTalk is a big project, with lots planned to serve community. We are currently working to add traditional healers, Indigenous peers, and elders to our provider network. Further down the line, we plan to implement a culturally tailored matching algorithm and culturally tailored content.<br><br>Updates are typically released via the App Store once a month.</p>"
+      "a": "<p>ShockTalk is a big project, with lots planned to serve community. Our provider network now welcomes traditional healers, Indigenous peer supporters and Elders. Further down the line, we plan to implement a culturally tailored matching algorithm and culturally tailored content.<br><br>Updates are typically released via the App Store once a month.</p>"
      },
      {
       "q": "Does it cost anything to join?",
