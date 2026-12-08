@@ -500,6 +500,8 @@
 
   /* Mobile menu (components/Header.tsx) */
   .mobile-menu-item {
+    /* Navigation text is always lowercase (scripts/check-design-system.mjs). */
+    text-transform: lowercase;
     display: inline-flex;
     align-items: center;
     margin: 3vw 5vw;
@@ -584,6 +586,18 @@
   /* Gap between a text block and the button under it (components/ui/Actions.tsx) */
   .actions {
     margin-top: 2.5rem;
+  }
+
+  /* A framed phone screenshot (components/ui/PhoneShot.tsx): phone-sized, centered. */
+  .phone-shot {
+    width: min(360px, 72vw);
+    margin-inline: auto;
+  }
+
+  .phone-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* MacBook Pro 14 frame image with the content behind its cut-out display (components/ui/MacbookFrame.tsx).

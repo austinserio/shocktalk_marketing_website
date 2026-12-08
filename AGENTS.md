@@ -72,17 +72,22 @@ All shared components are in `components/ui` (import from `@/components/ui`):
 - **`<Feature icon title>`** with one or two short paragraphs: a feature-grid item. Gold `IconDisc`, then an `h4` title, then the text, with the spacing built in. Put each in `<Block span={6}>` (2 × 2) or `<Block span={4}>` (3 across).
 - **`<IconDisc icon size="md|sm">`**: a Font Awesome Free Solid glyph (`@fortawesome/free-solid-svg-icons`, e.g. `faPeopleGroup`) on the provider portal's gold disc: 56px round, gradient #F5C94B → #FFD700 → #F2A321, white 26px glyph. It's the same treatment the portal uses for group and event icons, so the site and the product match. Inline SVG, no icon font.
 - **`<MacbookFrame label priority>`** with a child: a realistic MacBook Pro 14 (`public/images/devices/macbook-pro-14.png`, from Alexander Greene's Figma Community mockup) with the child behind its display. For web and portal views.
+- **`<PhoneShot src alt width height priority>`**: a framed phone screenshot (`public/images/ios-*.png`), centered at phone size. The app visual in a product-page hero or spotlight.
 - **`<WindowFrame label>`** with a child: a plain browser window for a single feature view.
 - **`<PortalPreview view="overview|branding|groups|surveys|intake">`**: an illustration of the provider portal with placeholder data only. Goes inside either frame. Never put real portal screenshots or member data on the site.
 - **`<Actions>`**: the button row under a text block (2.5rem above it).
 - **`<FluidSection data first background>`** (`@/components/fluid/FluidSection`): renders a Fluid Engine section built with `lib/fluid.ts`. Its block content is text, image, button, accordion, marquee or the support form.
+
+## Navigation text is lowercase
+
+Every menu label, dropdown item and the mobile menu's "back" button is lowercase, like shocktalk.io's Squarespace menu. Write labels in `lib/site.ts` in lowercase; the header also renders nav text lowercase as a backstop. `npm run check:design` fails on a capitalized label in `nav` or capitalized visible text in `components/Header.tsx`. (The footer's legal links are not part of the menu.)
 
 ## Page composition: hierarchy first
 
 New pages had all the right pieces and still felt crowded, cramped and flat at once, because everything had the same weight. What fixed it was hierarchy. `app/clinics/page.tsx` is the reference product page; copy its shape.
 
 1. **One message and one focal point per section.** If two things compete for attention in a section, cut or demote one.
-2. **Hero:** a centered narrow block with an eyebrow (`<p className="text-accent">`, lowercase, 1–3 words), an `h2` of at most ~7 words, one `text-large` line, and one button (`<Actions>`). Then the visual on its own row, large, in a `medium` layout: a device frame (`MacbookFrame` for web and portal, a phone image for the app). The visual carries the hero, not paragraphs.
+2. **Hero:** a centered narrow block with an eyebrow (`<p className="text-accent">`, lowercase, 1–3 words), an `h2` of at most ~7 words, one `text-large` line, and one button (`<Actions>`). Then the visual on its own row, large, in a `medium` layout: a device frame (`MacbookFrame` for web and portal, `PhoneShot` for the app). The visual carries the hero, not paragraphs.
 3. **Features:** at most four `Feature`s in a 2 × 2 grid (or three across), each with an icon, a title of about 5 words and one or two short sentences. No screenshots or previews inside the grid.
 4. **Spotlight:** at most one per page, for the newest or most important thing: text in `<Block span={5}>` and the visual in `<Block span={7}>`. Text comes first in the markup, so phones read text then visual.
 5. **Close** with `<CtaBand>`, never a one-off band.
