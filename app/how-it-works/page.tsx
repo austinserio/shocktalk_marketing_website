@@ -28,15 +28,15 @@ const section = fluidSection({
       desktop: { row: 6, col: 11, cols: 6, z: 5 },
       mobile: { row: 18, col: 1, cols: 8, z: 5 },
     }),
-    place(text("<p class=\"sqsrte-small\">Get started by downloading and installing ShockTalk from the App Store <a href=\"https://apps.apple.com/us/app/shocktalk/id6762379954\" target=\"_blank\">(tap here to get started!)</a>.</p>"), {
+    place(text("<p class=\"sqsrte-small\">Get started by downloading and installing ShockTalk from the <a href=\"https://apps.apple.com/us/app/shocktalk/id6762379954\" target=\"_blank\">App Store</a> or <a href=\"https://play.google.com/store/apps/details?id=com.austinserio.shocktalkmobile&hl=en_US\" target=\"_blank\">Google Play</a>.</p>"), {
       desktop: { row: 7, col: 11, cols: 6, rows: 2, z: 6 },
       mobile: { row: 19, col: 1, cols: 8, rows: 3, z: 6 },
     }),
-    place(text("<pre><code>❋ Step 2: Create an Account + Subscribe</code></pre>"), {
+    place(text("<pre><code>❋ Step 2: Create Your Free Account</code></pre>"), {
       desktop: { row: 6, col: 19, cols: 6, z: 6 },
       mobile: { row: 22, col: 1, cols: 8, z: 6 },
     }),
-    place(text("<p class=\"sqsrte-small\">After downloading ShockTalk you’ll be prompted to create an account and subscribe to the platform.</p>"), {
+    place(text("<p class=\"sqsrte-small\">After downloading ShockTalk, create your free account. There’s no subscription or monthly fee.</p>"), {
       desktop: { row: 7, col: 19, cols: 6, rows: 2, z: 7 },
       mobile: { row: 23, col: 1, cols: 8, rows: 3, z: 7 },
     }),
@@ -44,7 +44,7 @@ const section = fluidSection({
       desktop: { row: 10, col: 11, cols: 6, z: 6 },
       mobile: { row: 26, col: 1, cols: 8, z: 6 },
     }),
-    place(text("<p class=\"sqsrte-small\">After subscribing to ShockTalk, you’ll gain access to the Indigenous providers in our network. Search by therapeutic specialty or tribal identity. Find a provider that accepts your insurance, offers a sliding scale, or fits within your budget.</p>"), {
+    place(text("<p class=\"sqsrte-small\">Once your account is set up, you’ll have access to the Indigenous providers in our network. Search by therapeutic specialty or tribal identity. Find a provider that accepts your insurance, offers a sliding scale, or fits within your budget.</p>"), {
       desktop: { row: 11, col: 11, cols: 6, rows: 3, z: 7 },
       mobile: { row: 27, col: 1, cols: 8, rows: 3, z: 7 },
     }),
