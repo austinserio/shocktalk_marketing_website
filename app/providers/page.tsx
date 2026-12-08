@@ -28,6 +28,7 @@ import { site } from "@/lib/site";
   Linked from the "how it works" menu (for providers). First written by an agent
   as a test of the design system (see AGENTS.md): confirm the joining steps, the
   states served and the payment details are accurate whenever they change.
+  Add a welcome call to step 2 once it is a formal part of onboarding.
 */
 export const metadata: Metadata = {
   title: "For Providers",
@@ -62,7 +63,7 @@ const STEPS = [
   {
     icon: faUserCheck,
     title: "Credential review",
-    body: "Our team reviews your credentials, verifies licenses for clinicians and sets up a short welcome call to get to know you.",
+    body: "Our team reviews your application and credentials, and verifies licenses for clinicians.",
   },
   {
     icon: faCalendarCheck,
