@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import {
   faCalendarCheck,
+  faCircleCheck,
   faFileSignature,
+  faHandHoldingDollar,
+  faSliders,
   faUserCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import {
@@ -32,6 +35,24 @@ export const metadata: Metadata = {
     "Join the ShockTalk provider network and offer culturally grounded telemental health care to Indigenous clients.",
 };
 
+const REASONS = [
+  {
+    icon: faSliders,
+    title: "Your caseload, your call",
+    body: "See as many or as few clients as you like. There are no minimums.",
+  },
+  {
+    icon: faHandHoldingDollar,
+    title: "Keep 100% of your fees",
+    body: "You set your rates and keep every dollar of your session fees.",
+  },
+  {
+    icon: faCircleCheck,
+    title: "Free to use",
+    body: "ShockTalk costs providers nothing. No subscription, no platform fee.",
+  },
+];
+
 const STEPS = [
   {
     icon: faFileSignature,
@@ -46,7 +67,7 @@ const STEPS = [
   {
     icon: faCalendarCheck,
     title: "Start seeing clients",
-    body: "Build your profile, set your availability and rates, and clients can book a free introduction with you in the app.",
+    body: "Build your profile, set your availability and rates, and clients can book an introduction meeting with you in the app.",
   },
 ];
 
@@ -56,12 +77,16 @@ const FAQ = [
     a: "<p>Licensed mental health clinicians who are Indigenous, including psychologists, counselors, social workers and marriage and family therapists.</p>",
   },
   {
+    q: "Is there a minimum caseload?",
+    a: "<p>No. You choose how many clients you see, and you can change that whenever you like.</p>",
+  },
+  {
     q: "Do I need to be in New York?",
     a: "<p>No. We started in New York State, and we welcome providers licensed in other states too. Apply wherever you are licensed.</p>",
   },
   {
     q: "How do I get paid?",
-    a: "<p>You set your own rates, and can accept insurance or offer a sliding scale. Payments for sessions booked through ShockTalk are deposited to you directly.</p>",
+    a: "<p>You set your own rates and keep 100% of your session fees. You can accept insurance or offer a sliding scale, and ShockTalk is free for providers to use.</p>",
   },
 ];
 
@@ -100,6 +125,22 @@ export default function ProvidersPage() {
               />
             </Reveal>
           </Block>
+        </ClassicLayout>
+      </Section>
+
+      {/* Why join: the three things providers ask about first */}
+      <Section inset height="small" padding="md">
+        <ClassicLayout width="medium">
+          <Block flush="top">
+            <Heading level={2}>Built around your practice</Heading>
+          </Block>
+          {REASONS.map((reason) => (
+            <Block key={reason.title} span={4}>
+              <Feature icon={reason.icon} title={reason.title}>
+                <p>{reason.body}</p>
+              </Feature>
+            </Block>
+          ))}
         </ClassicLayout>
       </Section>
 
