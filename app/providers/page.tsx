@@ -14,15 +14,14 @@ import { accordion, fluidSection, place, text } from "@/lib/fluid";
 import { site } from "@/lib/site";
 
 /*
-  DRAFT — written by an agent as a test of the design system (see AGENTS.md).
-  The copy is placeholder: details such as insurance, payments and rates are
-  unverified. Review the text before linking this page or removing noindex.
+  Linked from the "how it works" menu (for providers). First written by an agent
+  as a test of the design system (see AGENTS.md): confirm the joining steps, the
+  states served and the payment details are accurate whenever they change.
 */
 export const metadata: Metadata = {
   title: "For Providers",
   description:
     "Join the ShockTalk provider network and offer culturally grounded telemental health care to Indigenous clients.",
-  robots: { index: false, follow: false },
 };
 
 const STEPS = [

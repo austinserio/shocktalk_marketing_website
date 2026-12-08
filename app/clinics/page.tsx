@@ -24,21 +24,21 @@ import {
 import { site } from "@/lib/site";
 
 /*
-  DRAFT — built for the ShockTalk 1.2.0 release. Unlinked and noindex until a
-  person has reviewed the copy (see app/providers).
+  Built for the ShockTalk 1.2.0 release. Linked from the "how it works" menu
+  (for clinics & tribal nations): written for clinics and for tribal nations'
+  health and wellness programs that run groups for their members.
 */
 export const metadata: Metadata = {
-  title: "For Clinics",
+  title: "For Clinics & Tribal Nations",
   description:
-    "Set up your clinic on ShockTalk: add your branding, manage group sessions and surveys, and welcome members to the groups you run.",
-  robots: { index: false, follow: false },
+    "Bring your clinic or tribal nation's programs to ShockTalk: add your branding, manage group sessions and surveys, and welcome members to the groups you run.",
 };
 
 const FEATURES = [
   {
     icon: faBuilding,
-    title: "Your clinic, your brand",
-    body: "Add your clinic’s logo so members recognize you when they find your groups.",
+    title: "Your name, your brand",
+    body: "Add your clinic’s or nation’s logo so members recognize you when they find your groups.",
   },
   {
     icon: faPeopleGroup,
@@ -65,7 +65,7 @@ export default function ClinicsPage() {
         <ClassicLayout width="narrow">
           <Block flush="y" className="text-center">
             <Prose>
-              <p className="text-accent">for clinics</p>
+              <p className="text-accent">for clinics &amp; tribal nations</p>
               <h2>Run your groups on ShockTalk</h2>
               <p className="text-large">
                 Less time on admin, more time with your community.
@@ -93,11 +93,11 @@ export default function ClinicsPage() {
         </ClassicLayout>
       </Section>
 
-      {/* What clinics get: four short points with room to breathe */}
+      {/* What clinics and tribal nations get: four short points with room to breathe */}
       <Section inset height="small" padding="md">
         <ClassicLayout width="medium">
           <Block flush="top">
-            <Heading level={2}>Built for the way clinics work</Heading>
+            <Heading level={2}>Built for the way you run your programs</Heading>
           </Block>
           {FEATURES.map((feature) => (
             <Block key={feature.title} span={6}>
@@ -109,7 +109,7 @@ export default function ClinicsPage() {
         </ClassicLayout>
       </Section>
 
-      {/* One spotlight: the newest thing clinics can do */}
+      {/* One spotlight: the newest thing clinics and tribal nations can do */}
       <Section inset height="small" padding="md">
         <ClassicLayout width="medium">
           <Block span={5} flush="y">
@@ -139,7 +139,7 @@ export default function ClinicsPage() {
       </Section>
 
       <CtaBand
-        heading="Ready to bring your clinic to ShockTalk?"
+        heading="Ready to bring your clinic or tribal nation to ShockTalk?"
         action={
           <Button href={site.providerPortalUrl} size="large">
             get started

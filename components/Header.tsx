@@ -59,7 +59,7 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
               {...(child.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="inline-flex py-[0.1em] text-[16px] font-light leading-[1.3] bg-no-repeat"
+              className="inline-flex whitespace-nowrap py-[0.1em] text-[16px] font-light leading-[1.3] bg-no-repeat"
               style={activeStyle(isActive(pathname, child.href))}
             >
               {child.label}

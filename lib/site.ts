@@ -27,7 +27,14 @@ export const nav: NavItem[] = [
       { label: "product vision", href: "/product-vision" },
     ],
   },
-  { label: "how it works", href: "/how-it-works" },
+  {
+    label: "how it works",
+    children: [
+      { label: "for clients", href: "/how-it-works" },
+      { label: "for providers", href: "/providers" },
+      { label: "for clinics & tribal nations", href: "/clinics" },
+    ],
+  },
   { label: "pricing", href: "/pricing" },
   {
     label: "access",
