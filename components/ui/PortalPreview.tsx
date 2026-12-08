@@ -8,7 +8,8 @@ export type PortalView =
   | "branding"
   | "groups"
   | "surveys"
-  | "intake";
+  | "intake"
+  | "paper";
 
 const NAV = ["Overview", "Clinic", "Groups", "Surveys", "Members"];
 /* Generic, fictional sessions for the overview (no programs, nations or people). */
@@ -23,6 +24,7 @@ const ON: Record<PortalView, string> = {
   groups: "Groups",
   surveys: "Surveys",
   intake: "Members",
+  paper: "Surveys",
 };
 
 function Bars({ widths }: { widths: string[] }) {
@@ -135,6 +137,26 @@ export function PortalPreview({ view }: { view: PortalView }) {
             </div>
             <div className="portal__card">
               <Bars widths={["w-4/5", "w-3/5", "w-2/3", "w-1/2"]} />
+            </div>
+          </>
+        )}
+        {view === "paper" && (
+          <>
+            <div className="portal__title">Enter a paper response</div>
+            <div className="portal__card">
+              <div className="portal__row">
+                <span>Survey</span>
+                <span className="portal__btn">Print PDF</span>
+              </div>
+              <div className="portal__row">
+                <span>Email or phone</span>
+                <span className="portal__pill">Matched</span>
+              </div>
+              <Bars widths={["w-4/5", "w-2/3", "w-3/5"]} />
+              <div className="portal__row">
+                <span>Source</span>
+                <span className="portal__pill">Paper</span>
+              </div>
             </div>
           </>
         )}

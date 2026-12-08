@@ -310,6 +310,11 @@ export default function StyleGuidePage() {
               <PortalPreview view="groups" />
             </WindowFrame>
           </Block>
+          <Block span={6}>
+            <WindowFrame label="Style guide: window frame with the paper response view">
+              <PortalPreview view="paper" />
+            </WindowFrame>
+          </Block>
         </ClassicLayout>
       </Section>
 

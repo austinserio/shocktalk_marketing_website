@@ -48,7 +48,7 @@ const FEATURES = [
   {
     icon: faClipboardList,
     title: "Surveys you build yourself",
-    body: "Create intake and feedback surveys, then read the responses by summary, by question or by person.",
+    body: "Create intake and feedback surveys, print them as paper forms, and read the responses by summary, by question or by person.",
   },
   {
     icon: faFileCircleCheck,
@@ -115,12 +115,11 @@ export default function ClinicsPage() {
           <Block span={5} flush="y">
             <Prose>
               <p className="text-accent">new</p>
-              <h3>Returning members start where they left off</h3>
+              <h3>Print a survey. Type the answers back in.</h3>
               <p>
-                If people already filled out your intake form elsewhere, bring
-                those answers in as approved. When a member signs up with the
-                same email, their intake is ready, so they aren’t asked to fill
-                it out again.
+                Download any survey as a paper form for people who prefer a
+                pen. Then enter their answers in the portal and they’re filed
+                under that person’s record, matched by email or phone.
               </p>
               <p className="text-small">
                 Portal previews on this page are illustrations, not real member
@@ -130,8 +129,8 @@ export default function ClinicsPage() {
           </Block>
           <Block span={7} flush="y">
             <Reveal>
-              <WindowFrame label="Illustration of an imported intake response marked pre-approved">
-                <PortalPreview view="intake" />
+              <WindowFrame label="Illustration of entering a paper survey response in the provider portal">
+                <PortalPreview view="paper" />
               </WindowFrame>
             </Reveal>
           </Block>
