@@ -36,7 +36,7 @@ const STEPS = [
   {
     icon: faFileSignature,
     title: "Apply",
-    body: "Tell us about your practice, your licensure and the communities you serve. The application takes about ten minutes.",
+    body: "Tell us about your practice, your licensure and the communities you serve. Plan on about 30 minutes to finish the application.",
   },
   {
     icon: faUserCheck,
@@ -56,8 +56,8 @@ const FAQ = [
     a: "<p>Licensed mental health clinicians who are Indigenous, including psychologists, counselors, social workers and marriage and family therapists.</p>",
   },
   {
-    q: "Which states do you serve?",
-    a: "<p>Providers are currently available in New York State, and we are expanding. Apply wherever you are licensed and we will reach out as your state opens.</p>",
+    q: "Do I need to be in New York?",
+    a: "<p>No. We started in New York State, and we welcome providers licensed in other states too. Apply wherever you are licensed.</p>",
   },
   {
     q: "How do I get paid?",
