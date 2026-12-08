@@ -13,7 +13,7 @@ function isActive(pathname: string, href: string) {
 
 /* Squarespace draws the active underline as a 1px background line. */
 const navLinkClass =
-  "inline-block py-[0.1em] text-body font-light bg-no-repeat";
+  "inline-block py-[0.1em] text-body font-light lowercase bg-no-repeat";
 
 function activeStyle(active: boolean) {
   return active
@@ -59,7 +59,7 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
               {...(child.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="inline-flex py-[0.1em] text-[16px] font-light leading-[1.3] bg-no-repeat"
+              className="inline-flex whitespace-nowrap py-[0.1em] lowercase text-[16px] font-light leading-[1.3] bg-no-repeat"
               style={activeStyle(isActive(pathname, child.href))}
             >
               {child.label}
@@ -196,7 +196,7 @@ export function Header() {
                         onClick={() => setExpanded(null)}
                       >
                         <Chevron flip />
-                        Back
+                        back
                       </button>
                     </div>
                     {folder.children.map((child) => (

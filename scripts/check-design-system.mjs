@@ -11,6 +11,10 @@
     - Tailwind type/colour utilities outside the theme
                                        text-lg, text-gray-500, bg-blue-600, leading-7,
                                        tracking-wide, font-serif …
+  It also keeps navigation text lowercase: every menu label in lib/site.ts
+  (`nav`, including dropdown items) and the visible text in
+  components/Header.tsx, such as the mobile menu's "back" button.
+
   Measured one-off values belong inside components (components/), where they
   are encapsulated and documented. If a page needs something new, add a token
   to app/globals.css or a component to components/ui, then use that.
@@ -161,8 +165,37 @@ for (const file of pages(join(ROOT, "app"))) {
   }
 }
 
+/* Navigation text is always lowercase. */
+{
+  const siteTs = readFileSync(join(ROOT, "lib/site.ts"), "utf8");
+  const start = siteTs.search(/export const nav\b/);
+  const end = siteTs.indexOf("\n];", start);
+  if (start >= 0 && end > start) {
+    const firstLine = siteTs.slice(0, start).split("\n").length;
+    siteTs
+      .slice(start, end)
+      .split("\n")
+      .forEach((l, i) => {
+        const m = l.match(/label:\s*["'`]([^"'`]+)["'`]/);
+        if (m && m[1] !== m[1].toLowerCase()) {
+          problems++;
+          console.log(`lib/site.ts:${firstLine + i}  menu label "${m[1]}" must be lowercase`);
+        }
+      });
+  }
+  const header = readFileSync(join(ROOT, "components/Header.tsx"), "utf8");
+  header.split("\n").forEach((l, i) => {
+    // JSX text on its own line, or between tags on one line (attributes like aria-label aren't shown).
+    const text = l.match(/^\s*([A-Za-z][A-Za-z '’&-]*)$/)?.[1] ?? l.match(/>\s*([A-Za-z][A-Za-z '’&-]*?)\s*</)?.[1];
+    if (text && /[A-Z]/.test(text) && !/^(?:return|const|let|if|else|export|import|function)\b/.test(text)) {
+      problems++;
+      console.log(`components/Header.tsx:${i + 1}  navigation text "${text.trim()}" must be lowercase`);
+    }
+  });
+}
+
 if (problems) {
-  console.log(`\n✗ ${problems} design-system violation(s) under app/`);
+  console.log(`\n✗ ${problems} design-system violation(s)`);
   process.exit(1);
 }
 console.log("✓ app/ uses only design-system tokens and components");
