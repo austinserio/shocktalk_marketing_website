@@ -57,24 +57,28 @@ const STEPS = [
   {
     icon: faFileSignature,
     title: "Apply",
-    body: "Tell us about your practice, your licensure and the communities you serve. Plan on about 30 minutes to finish the application.",
+    body: "Tell us about your practice, your training or licensure and the communities you serve. Plan on about 30 minutes to finish the application.",
   },
   {
     icon: faUserCheck,
     title: "Credential review",
-    body: "Our team verifies your license and credentials and sets up a short welcome call to get to know you.",
+    body: "Our team reviews your credentials, verifies licenses for clinicians and sets up a short welcome call to get to know you.",
   },
   {
     icon: faCalendarCheck,
     title: "Start seeing clients",
-    body: "Build your profile, set your availability and rates, and clients can book an introduction meeting with you in the app.",
+    body: "Build your profile, set your availability and rates, and clients can book a free consultation with you in the app.",
   },
 ];
 
 const FAQ = [
   {
     q: "Who can join the provider network?",
-    a: "<p>Licensed mental health clinicians who are Indigenous, including psychologists, counselors, social workers and marriage and family therapists.</p>",
+    a: "<p>Indigenous clinicians, peer supporters, traditional healers and Elders. Clinicians are licensed mental health professionals, including psychologists, counselors, social workers and marriage and family therapists.</p>",
+  },
+  {
+    q: "Do clients pay for the first meeting?",
+    a: "<p>No. Every 1:1 relationship starts with a free consultation, so you and the client can see whether it is a good fit.</p>",
   },
   {
     q: "Is there a minimum caseload?",
@@ -82,7 +86,7 @@ const FAQ = [
   },
   {
     q: "Do I need to be in New York?",
-    a: "<p>No. We started in New York State, and we welcome providers licensed in other states too. Apply wherever you are licensed.</p>",
+    a: "<p>No. We started in New York State, and we welcome providers licensed in other states too. Apply wherever you practice.</p>",
   },
   {
     q: "How do I get paid?",
