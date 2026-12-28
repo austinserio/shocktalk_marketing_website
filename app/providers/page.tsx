@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import {
   faCalendarCheck,
   faCircleCheck,
+  faClipboardList,
   faFileSignature,
   faHandHoldingDollar,
+  faPeopleGroup,
   faSliders,
   faUserCheck,
+  faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   Accordion,
@@ -16,7 +19,9 @@ import {
   CtaBand,
   Feature,
   Heading,
+  MacbookFrame,
   PhoneShot,
+  PortalPreview,
   Prose,
   Reveal,
   Section,
@@ -69,6 +74,29 @@ const STEPS = [
     icon: faCalendarCheck,
     title: "Start seeing clients",
     body: "Build your profile, set your availability and rates, and clients can book a free consultation with you in the app.",
+  },
+];
+
+const GROUPS = [
+  {
+    icon: faPeopleGroup,
+    title: "Create a group and its sessions",
+    body: "Set up a peer support group or community event and schedule the sessions that make it up.",
+  },
+  {
+    icon: faUsers,
+    title: "See who signed up",
+    body: "Your roster shows who has joined the group and when they signed up.",
+  },
+  {
+    icon: faUserCheck,
+    title: "Work with a co-facilitator",
+    body: "Invite a co-facilitator to help run the group alongside you.",
+  },
+  {
+    icon: faClipboardList,
+    title: "Send a survey",
+    body: "Create a survey for your group and see the responses come back.",
   },
 ];
 
@@ -162,6 +190,36 @@ export default function ProvidersPage() {
               </Feature>
             </Block>
           ))}
+        </ClassicLayout>
+      </Section>
+
+      {/* Groups: for providers who run peer support groups or community events */}
+      <Section inset height="small" padding="md">
+        <ClassicLayout width="medium">
+          <Block flush="top">
+            <Heading level={2}>
+              Run peer support groups and community events
+            </Heading>
+          </Block>
+          {GROUPS.map((item) => (
+            <Block key={item.title} span={6}>
+              <Feature icon={item.icon} title={item.title}>
+                <p>{item.body}</p>
+              </Feature>
+            </Block>
+          ))}
+        </ClassicLayout>
+        <Spacer />
+        <ClassicLayout width="medium">
+          <Block flush="y">
+            <Reveal>
+              <MacbookFrame
+                label="The provider portal's group workspace, showing a group's facilitators and its next session"
+              >
+                <PortalPreview view="groups" />
+              </MacbookFrame>
+            </Reveal>
+          </Block>
         </ClassicLayout>
       </Section>
 
