@@ -8,7 +8,9 @@ export type PortalView =
   | "branding"
   | "groups"
   | "surveys"
-  | "intake";
+  | "intake"
+  | "series"
+  | "research";
 
 const NAV = ["Overview", "Clinic", "Groups", "Surveys", "Members"];
 /* Generic, fictional sessions for the overview (no programs, nations or people). */
@@ -23,7 +25,23 @@ const ON: Record<PortalView, string> = {
   groups: "Groups",
   surveys: "Surveys",
   intake: "Members",
+  series: "Members",
+  research: "Surveys",
 };
+
+/* A recurring 1:1 series: generic times only, no client names. */
+const SERIES: Array<[string, string]> = [
+  ["Tue Jan 5 · 4 PM", "Booked"],
+  ["Tue Jan 12 · 4 PM", "Booked"],
+  ["Thu Jan 21 · 10 AM", "Rescheduled"],
+  ["Tue Jan 26 · 4 PM", "Booked"],
+];
+/* De-identified responses: "Anonymous" and a day only, the way the portal shows them. */
+const ANON: Array<[string, string]> = [
+  ["Anonymous", "Jan 4"],
+  ["Anonymous", "Jan 4"],
+  ["Anonymous", "Jan 6"],
+];
 
 function Bars({ widths }: { widths: string[] }) {
   return (
@@ -153,6 +171,57 @@ export function PortalPreview({ view }: { view: PortalView }) {
                 <span>Intake ready</span>
                 <span className="portal__pill">Done</span>
               </div>
+            </div>
+          </>
+        )}
+        {view === "series" && (
+          <>
+            <div className="portal__title">Recurring sessions</div>
+            <div className="portal__card">
+              <div className="portal__row">
+                <span className="portal__dim">Repeats</span>
+                <span className="portal__pill">Weekly</span>
+                <span className="portal__dim">Monthly</span>
+              </div>
+              <div className="portal__row">
+                <span className="portal__dim">Ends</span>
+                <span className="portal__pill">After 12 sessions</span>
+              </div>
+            </div>
+            <div className="portal__title">Coming up</div>
+            <div className="portal__card">
+              {SERIES.map(([when, state]) => (
+                <div key={when} className="portal__row portal__row--split">
+                  <span>{when}</span>
+                  <span className="portal__pill">{state}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {view === "research" && (
+          <>
+            <div className="portal__title">Survey settings</div>
+            <div className="portal__card">
+              <div className="portal__row portal__row--split">
+                <span>Anonymize responses for research</span>
+                <span className="portal__pill">On</span>
+              </div>
+              <div className="portal__row">
+                <span className="portal__dim">
+                  Names hidden from hosts and clinic staff
+                </span>
+              </div>
+            </div>
+            <div className="portal__title">Responses</div>
+            <div className="portal__card">
+              {ANON.map(([who, day], i) => (
+                <div key={i} className="portal__row portal__row--split">
+                  <span>{who}</span>
+                  <span className="portal__dim">{day}</span>
+                  <span className="portal__pill">Submitted</span>
+                </div>
+              ))}
             </div>
           </>
         )}

@@ -20,10 +20,12 @@ import {
   Feature,
   Heading,
   PhoneShot,
+  PortalPreview,
   Prose,
   Reveal,
   Section,
   Spacer,
+  WindowFrame,
 } from "@/components/ui";
 import { site } from "@/lib/site";
 
@@ -183,6 +185,33 @@ export default function ProvidersPage() {
               </Feature>
             </Block>
           ))}
+        </ClassicLayout>
+      </Section>
+
+      {/* One spotlight: recurring 1:1 series in the portal (new in 1.2.5) */}
+      <Section inset height="small" padding="md">
+        <ClassicLayout width="medium">
+          <Block span={5} flush="y">
+            <Prose>
+              <p className="text-accent">new</p>
+              <h3>Put clients on a regular schedule</h3>
+              <p>
+                Set up weekly, every-other-week or monthly sessions with a
+                client from the portal. Move one session when life happens, and
+                the rest of the series stays put.
+              </p>
+              <p className="text-small">
+                The portal preview is an illustration, not real client data.
+              </p>
+            </Prose>
+          </Block>
+          <Block span={7} flush="y">
+            <Reveal>
+              <WindowFrame label="Illustration of a weekly recurring series in the provider portal, with one session rescheduled">
+                <PortalPreview view="series" />
+              </WindowFrame>
+            </Reveal>
+          </Block>
         </ClassicLayout>
       </Section>
 
