@@ -310,6 +310,16 @@ export default function StyleGuidePage() {
               <PortalPreview view="groups" />
             </WindowFrame>
           </Block>
+          <Block span={6}>
+            <WindowFrame label="Style guide: window frame with the recurring series view">
+              <PortalPreview view="series" />
+            </WindowFrame>
+          </Block>
+          <Block span={6}>
+            <WindowFrame label="Style guide: window frame with the research survey view">
+              <PortalPreview view="research" />
+            </WindowFrame>
+          </Block>
         </ClassicLayout>
       </Section>
 

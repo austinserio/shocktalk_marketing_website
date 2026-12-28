@@ -74,7 +74,7 @@ All shared components are in `components/ui` (import from `@/components/ui`):
 - **`<MacbookFrame label screenshot priority>`**: a realistic MacBook Pro 14 (`public/images/devices/macbook-pro-14.png`, from Alexander Greene's Figma Community mockup) showing `screenshot` (or a child, as a fallback) behind its display. For web and portal views.
 - **`<PhoneShot src alt width height priority>`**: a framed phone screenshot (`public/images/ios-*.png`), centered at phone size. The app visual in a product-page hero or spotlight.
 - **`<WindowFrame label>`** with a child: a plain browser window for a single feature view.
-- **`<PortalPreview view="overview|branding|groups|surveys|intake">`**: a drawn illustration of the provider portal. Only a fallback, for when no approved screenshot shows the feature.
+- **`<PortalPreview view="overview|branding|groups|surveys|intake|series|research">`**: a drawn illustration of the provider portal. Only a fallback, for when no approved screenshot shows the feature.
 - **`<Actions>`**: the button row under a text block (2.5rem above it).
 - **`<FluidSection data first background>`** (`@/components/fluid/FluidSection`): renders a Fluid Engine section built with `lib/fluid.ts`. Its block content is text, image, button, accordion, marquee or the support form.
 

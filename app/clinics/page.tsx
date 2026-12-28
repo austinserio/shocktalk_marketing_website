@@ -24,14 +24,15 @@ import {
 import { site } from "@/lib/site";
 
 /*
-  Built for the ShockTalk 1.2.0 release. Linked from the "how it works" menu
+  Built for the ShockTalk 1.2.0 release; the spotlight was updated for research
+  surveys (1.2.5), and intake import now lives in the feature grid only. Linked from the "how it works" menu
   (for clinics & tribal nations): written for clinics and for tribal nations'
   health and wellness programs that run groups for their members.
 */
 export const metadata: Metadata = {
   title: "For Clinics & Tribal Nations",
   description:
-    "Bring your clinic or tribal nation's programs to ShockTalk: add your branding, manage group sessions and surveys, and welcome members to the groups you run.",
+    "Bring your clinic or tribal nation's programs to ShockTalk: add your branding, manage group sessions, run surveys (including anonymized research surveys), and welcome members to the groups you run.",
 };
 
 const FEATURES = [
@@ -84,10 +85,9 @@ export default function ClinicsPage() {
             <Reveal>
               <MacbookFrame
                 priority
-                label="Illustration of the ShockTalk provider portal overview on a laptop"
-              >
-                <PortalPreview view="overview" />
-              </MacbookFrame>
+                screenshot="/images/screens/laptop/portal-home.png"
+                label="The ShockTalk provider portal home for a clinic, with Clients, Groups, Events, Surveys and Team, on a laptop"
+              />
             </Reveal>
           </Block>
         </ClassicLayout>
@@ -115,23 +115,21 @@ export default function ClinicsPage() {
           <Block span={5} flush="y">
             <Prose>
               <p className="text-accent">new</p>
-              <h3>Returning members start where they left off</h3>
+              <h3>Surveys ready for research</h3>
               <p>
-                If people already filled out your intake form elsewhere, bring
-                those answers in as approved. When a member signs up with the
-                same email, their intake is ready, so they aren’t asked to fill
-                it out again.
+                Turn on research anonymization for a survey, and you and your
+                clinic staff see answers without names. Only research admins
+                approved by ShockTalk can see who answered.
               </p>
               <p className="text-small">
-                Portal previews on this page are illustrations, not real member
-                data.
+                The survey preview is an illustration, not real member data.
               </p>
             </Prose>
           </Block>
           <Block span={7} flush="y">
             <Reveal>
-              <WindowFrame label="Illustration of an imported intake response marked pre-approved">
-                <PortalPreview view="intake" />
+              <WindowFrame label="Illustration of a survey with research anonymization on and responses shown as Anonymous">
+                <PortalPreview view="research" />
               </WindowFrame>
             </Reveal>
           </Block>
