@@ -55,7 +55,7 @@
     "mjc": "flex-start",
     "djc": "flex-start",
     "kind": "text",
-    "html": "<p>Get anytime access to our growing network of Indigenous clinicians supported by HIPAA compliant telehealth and messaging services. Traditional facilitators, peers, elders, and support groups coming soon.<br></p><p><strong>Now available in so-called “New York State”</strong></p>"
+    "html": "<p>Free to join: no subscription, no monthly fee. Get anytime access to our growing network of Indigenous clinicians supported by HIPAA compliant telehealth and messaging services, plus peer support groups and community events. Peer supporters, traditional healers and Elders are joining the network too.<br></p><p><strong>Now available in so-called “New York State”</strong></p>"
    },
    {
     "m": "26/2/28/10",
@@ -77,7 +77,7 @@
     "mjc": "flex-start",
     "djc": "flex-start",
     "kind": "text",
-    "html": "<p>✓ Anytime access to our growing network of Indigenous clinicians</p><p>✓ Engage with providers over HIPAA compliant video, over the phone, or in person</p><p>✓ Secure communication with your provider through HIPAA compliant messaging</p><p>✓ Access to upcoming features including traditional facilitators, peer providers, elders, and more included in your subscription</p>"
+    "html": "<p>✓ Anytime access to our growing network of Indigenous clinicians</p><p>✓ Engage with providers over HIPAA compliant video, over the phone, or in person</p><p>✓ Secure communication with your provider through HIPAA compliant messaging</p><p>✓ Peer support groups and community events, plus peer supporters, traditional healers and Elders</p>"
    }
   ]
  },
@@ -150,7 +150,7 @@
     "mjc": "flex-start",
     "djc": "flex-end",
     "kind": "text",
-    "html": "<p class=\"sqsrte-small\">A ShockTalk subscription comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+    "html": "<p class=\"sqsrte-small\">A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. Our network includes Indigenous clinicians and now welcomes peer supporters, traditional healers and Elders as culturally tailored providers.</p>"
    },
    {
     "m": "22/2/31/10",
@@ -249,7 +249,7 @@
     "mjc": "flex-start",
     "djc": "flex-end",
     "kind": "text",
-    "html": "<p class=\"sqsrte-small\">Our platform is just getting started. In the coming months, we plan to add support for traditional healers, peers, elders, and peer support groups. Additional features on the horizon include a culturally tailored matching algorithm, and upcoming events from nearby cultural centers.</p>"
+    "html": "<p class=\"sqsrte-small\">Peer support groups and community events are now live in the app. Our provider network now welcomes peer supporters, traditional healers and Elders. Next, we plan to add a culturally tailored matching algorithm.</p>"
    }
   ]
  },
@@ -339,7 +339,7 @@
     "mjc": "flex-start",
     "djc": "center",
     "kind": "text",
-    "html": "<h2 style=\"text-align:center\">Gain access to our Indigenous provider network when you sign up.</h2>"
+    "html": "<h2 style=\"text-align:center\">Gain access to our Indigenous provider network when you sign up for free.</h2>"
    }
   ]
  },
@@ -369,23 +369,19 @@
     "items": [
      {
       "q": "What's included with a membership?",
-      "a": "<p>A ShockTalk subscription comes with anytime access to our growing network of Indigenous mental health providers. We’ve currently launched with Indigenous clinicians, and are currently working to add traditional facilitators, trained Indigenous peers, and elders as additional culturally tailored providers.</p>"
+      "a": "<p>A free ShockTalk account comes with anytime access to our growing network of Indigenous mental health providers. Our network includes Indigenous clinicians and now welcomes peer supporters, traditional healers and Elders as culturally tailored providers.</p>"
      },
      {
       "q": "When are new features arriving?",
-      "a": "<p>ShockTalk is a big project, with lots planned to serve community. We are currently working to add traditional healers, Indigenous peers, and elders to our provider network. Further down the line, we plan to implement a culturally tailored matching algorithm and culturally tailored content.<br><br>Updates are typically released via the App Store once a month.</p>"
+      "a": "<p>ShockTalk is a big project, with lots planned to serve community. Our provider network now welcomes traditional healers, Indigenous peer supporters and Elders. Further down the line, we plan to implement a culturally tailored matching algorithm and culturally tailored content.<br><br>Updates are typically released via the App Store once a month.</p>"
      },
      {
-      "q": "Can I cancel my membership at any time?",
-      "a": "<p>Memberships are flexible and can be canceled at any time from your account. You’ll retain access through the end of your current billing cycle.<br><br>Please note, you may still be responsible for any applicable co-pays if you do not cancel any upcoming sessions prior to unsubscribing.</p>"
+      "q": "Does it cost anything to join?",
+      "a": "<p>No. Joining ShockTalk is free: there’s no subscription and no monthly fee. Each provider sets their own session fees, and many accept insurance or offer a sliding scale, so you can find care that fits your budget.<br><br>Please note, you may still be responsible for any applicable co-pays or late-cancellation fees set by your provider.</p>"
      },
      {
       "q": "Who's eligible for platform access?",
       "a": "<p>ShockTalk is open to Indigenous peoples of the Americas and the Pacific Islands, regardless of state or federal recognition status.<br><br>Due to limited provider capacity, membership is currently unavailable for non-Indigenous communities.</p>"
-     },
-     {
-      "q": "What's the Founding Member Special?",
-      "a": "<p>For a limited time, we are offering ShockTalk to community for $9.99 to celebrate the platform’s debut. After 6 years in development, we’re excited to share the platform with community.<br><br>The Founding Member Special is tentatively scheduled until August 30th. However, we may extend the duration of the special depending on platform growth and user feedback.</p>"
      },
      {
       "q": "Where is ShockTalk available?",

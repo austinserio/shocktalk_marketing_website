@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import {
+  faBuilding,
   faCalendarCheck,
   faCircleCheck,
   faFileSignature,
   faHandHoldingDollar,
+  faMobileScreen,
+  faPeopleGroup,
   faSliders,
   faUserCheck,
 } from "@fortawesome/free-solid-svg-icons";
@@ -51,6 +54,24 @@ const REASONS = [
     icon: faCircleCheck,
     title: "Free to use",
     body: "ShockTalk costs providers nothing. No subscription, no platform fee.",
+  },
+];
+
+const TOOLS = [
+  {
+    icon: faMobileScreen,
+    title: "Your clients, on your phone",
+    body: "Sign in to the ShockTalk app as a provider to keep up with your inbox and notifications between sessions.",
+  },
+  {
+    icon: faPeopleGroup,
+    title: "Run your groups your way",
+    body: "Host peer support groups, choose when each session opens for sign-up and see who is coming. Co-facilitators can help manage them too.",
+  },
+  {
+    icon: faBuilding,
+    title: "Bring your whole clinic",
+    body: "Clinic admins can invite providers, add the clinic’s logo and build intake and feedback surveys.",
   },
 ];
 
@@ -143,6 +164,22 @@ export default function ProvidersPage() {
             <Block key={reason.title} span={4}>
               <Feature icon={reason.icon} title={reason.title}>
                 <p>{reason.body}</p>
+              </Feature>
+            </Block>
+          ))}
+        </ClassicLayout>
+      </Section>
+
+      {/* Tools: what providers get in the app and portal */}
+      <Section inset height="small" padding="md">
+        <ClassicLayout width="medium">
+          <Block flush="top">
+            <Heading level={2}>Tools for your practice</Heading>
+          </Block>
+          {TOOLS.map((tool) => (
+            <Block key={tool.title} span={4}>
+              <Feature icon={tool.icon} title={tool.title}>
+                <p>{tool.body}</p>
               </Feature>
             </Block>
           ))}
