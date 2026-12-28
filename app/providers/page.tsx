@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import {
   faCalendarCheck,
   faCircleCheck,
+  faClipboardList,
   faFileSignature,
   faHandHoldingDollar,
+  faHandshake,
+  faListCheck,
+  faPeopleGroup,
   faSliders,
   faUserCheck,
 } from "@fortawesome/free-solid-svg-icons";
@@ -51,6 +55,35 @@ const REASONS = [
     icon: faCircleCheck,
     title: "Free to use",
     body: "ShockTalk costs providers nothing. No subscription, no platform fee.",
+  },
+];
+
+/*
+  Groups and events: each line matches what the provider portal does today
+  (provider_portal/src/pages/groups and /events in the app repo). Event tickets
+  and payouts exist in the portal but are left out on purpose: no prices or
+  payment claims on the site (asset-kit/do-not-post.md).
+*/
+const GROUPS = [
+  {
+    icon: faPeopleGroup,
+    title: "Create a group and its sessions",
+    body: "Set when your group meets and how people join. For a one-time gathering, create a community event instead.",
+  },
+  {
+    icon: faListCheck,
+    title: "See who signed up",
+    body: "Check your roster and event registrations, review applications and take attendance at each session.",
+  },
+  {
+    icon: faHandshake,
+    title: "Bring in a co-facilitator",
+    body: "Invite another provider from your clinic to help you run the group.",
+  },
+  {
+    icon: faClipboardList,
+    title: "Send a survey",
+    body: "Ask a few questions before people join, and send a survey after each session or event.",
   },
 ];
 
@@ -143,6 +176,22 @@ export default function ProvidersPage() {
             <Block key={reason.title} span={4}>
               <Feature icon={reason.icon} title={reason.title}>
                 <p>{reason.body}</p>
+              </Feature>
+            </Block>
+          ))}
+        </ClassicLayout>
+      </Section>
+
+      {/* Groups and events: what the provider portal does for them today */}
+      <Section inset height="small" padding="md">
+        <ClassicLayout width="medium">
+          <Block flush="top">
+            <Heading level={2}>Run peer support groups and events</Heading>
+          </Block>
+          {GROUPS.map((item) => (
+            <Block key={item.title} span={6}>
+              <Feature icon={item.icon} title={item.title}>
+                <p>{item.body}</p>
               </Feature>
             </Block>
           ))}
