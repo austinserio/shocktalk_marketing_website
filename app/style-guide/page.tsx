@@ -12,6 +12,7 @@ import {
   Feature,
   GalleryReel,
   MacbookFrame,
+  PhoneShot,
   PortalPreview,
   WindowFrame,
   Heading,
@@ -309,6 +310,26 @@ export default function StyleGuidePage() {
             <WindowFrame label="Style guide: window frame with the groups view">
               <PortalPreview view="groups" />
             </WindowFrame>
+          </Block>
+          <Block span={6}>
+            <Prose>
+              <h4>PhoneShot</h4>
+              <p>
+                A phone screenshot at phone size. The <code>ios-*.png</code>{" "}
+                mockups include their frame; approved app screenshots from the
+                capture library don&rsquo;t, so pass <code>bare</code> for rounded
+                screen corners and a soft shadow.
+              </p>
+            </Prose>
+          </Block>
+          <Block span={6}>
+            <PhoneShot
+              bare
+              src="/images/screens/android/home.png"
+              alt="Style guide: bare PhoneShot with the Android home screen"
+              width={1080}
+              height={2408}
+            />
           </Block>
         </ClassicLayout>
       </Section>

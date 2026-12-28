@@ -600,6 +600,18 @@
     height: auto;
   }
 
+  /* An unframed app screenshot from the capture library (PhoneShot bare): a
+     little narrower than the framed mockups, with rounded screen corners and a
+     soft shadow so it reads as a phone screen rather than a flat rectangle. */
+  .phone-shot-bare {
+    width: min(300px, 64vw);
+  }
+
+  .phone-shot-bare img {
+    border-radius: 2rem;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.18);
+  }
+
   /* MacBook Pro 14 frame image with the content behind its cut-out display (components/ui/MacbookFrame.tsx).
      Display box from the Figma frame: 124.5, 18, 967 x 628 of 1216 x 735. */
   .macbook {
