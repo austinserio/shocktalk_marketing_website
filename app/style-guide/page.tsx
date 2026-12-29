@@ -310,6 +310,23 @@ export default function StyleGuidePage() {
               <PortalPreview view="groups" />
             </WindowFrame>
           </Block>
+          <Block span={5}>
+            <Prose>
+              <h4>Spotlight: a real screenshot in a window</h4>
+              <p>
+                <code>WindowFrame screenshot</code> shows an approved portal screenshot under the
+                window bar. <code>aspect</code> crops it to the part that matters. The laptop
+                leads in the hero; the window is the spotlight&rsquo;s frame.
+              </p>
+            </Prose>
+          </Block>
+          <Block span={7}>
+            <WindowFrame
+              label="Style guide: window frame with the portal's surveys page"
+              screenshot="/images/screens/laptop/portal-surveys.png"
+              aspect="1512 / 660"
+            />
+          </Block>
         </ClassicLayout>
       </Section>
 
