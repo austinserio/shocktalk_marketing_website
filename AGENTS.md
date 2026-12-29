@@ -104,12 +104,17 @@ New pages had all the right pieces and still felt crowded, cramped and flat at o
 
 A release's features don't all deserve the same space. Judge each one like a marketer, decide where it goes yourself, and explain the call in the PR. Ask Austin only what the code and the rules can't settle (whether something may be promoted at all), never where it goes.
 
-1. **Who cares, and why.** For each feature, name who on this page would care (clients, providers, clinics and tribal programs), what problem it solves for them in their words, and how much it would sway them toward ShockTalk. Write it in the PR body under "What leads and why".
-2. **Lead with what the page's audience would choose ShockTalk for.** The hero and the spotlight go to the most compelling thing for that page's visitors, not simply the newest feature.
-3. **Specialist features support; they don't lead.** Admin, compliance, privacy and research features (roles, permissions, data handling, research anonymization) matter a lot to a specific group, such as clinics and tribal programs that run program evaluations, report for grants, or care about who controls their community's data. Give them one clear supporting line or a feature-grid item on that group's page, saying what it lets them do. They aren't a headline, and not on the clients page.
-4. **One area, one section.** Several features about the same part of the product (e.g. surveys: building them, paper forms, research use) make one section about that area, with the newest detail as a supporting point.
-5. **Leaving out is fine.** Not every shipped feature belongs on the site. Say in the PR what you left out and why.
-6. **Exact wording for privacy and data claims.** Say precisely who can see what (approved lines are in the agent repo's `asset-kit/approved-wording.md`). Never call something "anonymous" if anyone can still see who it was.
+1. **Where it lives and who operates it.** Each feature in the brief says whether it's in the provider portal, the client app, or both, and who uses it day to day (clients, providers, clinic admins). That decides its page and its visual:
+   - **Provider-portal features** go on the providers or clinics pages, with a real portal screenshot (`MacbookFrame` in a hero, `WindowFrame` in a spotlight).
+   - **Client-app features** go on the home or clients pages, with a phone screenshot (`PhoneShot`).
+   - **Features in both**: show each audience the side they use. For research surveys, for example, clinic admins see setting it up in the portal and clients see answering in the app.
+   - A portal feature never gets a phone screen, and an app feature never gets a portal shot.
+2. **Who cares, and why.** For each feature, name who on this page would care (clients, providers, clinics and tribal programs), what problem it solves for them in their words, and how much it would sway them toward ShockTalk. Write it in the PR body under "What leads and why".
+3. **Lead with what the page's audience would choose ShockTalk for.** The hero and the spotlight go to the most compelling thing for that page's visitors, not simply the newest feature.
+4. **Specialist features support; they don't lead.** Admin, compliance, privacy and research features (roles, permissions, data handling, research anonymization) matter a lot to a specific group, such as clinics and tribal programs that run program evaluations, report for grants, or care about who controls their community's data. Give them one clear supporting line or a feature-grid item on that group's page, saying what it lets them do. They aren't a headline, and not on the clients page.
+5. **One area, one section.** Several features about the same part of the product (e.g. surveys: building them, paper forms, research use) make one section about that area, with the newest detail as a supporting point.
+6. **Leaving out is fine.** Not every shipped feature belongs on the site. Say in the PR what you left out and why.
+7. **Exact wording for privacy and data claims.** Say precisely who can see what (approved lines are in the agent repo's `asset-kit/approved-wording.md`). Never call something "anonymous" if anyone can still see who it was.
 
 ## Common sections (house style for new pages)
 
