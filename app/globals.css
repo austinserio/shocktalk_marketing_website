@@ -662,6 +662,17 @@
     background: #48484a;
   }
 
+  /* WindowFrame with a screenshot: the shot fills the window under the bar, cropped by aspect/focus. */
+  .window__screen {
+    position: relative;
+    overflow: hidden;
+    background: #0e0e10;
+  }
+
+  .window__shot {
+    object-fit: cover;
+  }
+
   /* Illustrative portal UI (components/ui/PortalPreview.tsx). Placeholder content only. */
   .portal {
     display: grid;

@@ -56,13 +56,34 @@ export function MacbookFrame({
   );
 }
 
-/* A browser-style window for a single feature preview. */
+/*
+  A browser-style window (three window controls on a dark bar) for a single feature view.
+
+  Prefer `screenshot`: an approved provider-portal screenshot from the capture library
+  (public/images/screens/laptop/<id>.png, 3024 × 1964, i.e. 1512 × 982 @2x). It fills the
+  window below the bar. `aspect` sets the screen area's shape; a wider shape than the shot
+  crops it, keeping the part named by `focus` in view, so a spotlight can show the part of
+  the page that matters instead of an empty bottom half. Children (e.g. <PortalPreview>)
+  are the fallback when no approved screenshot shows that area of the product.
+
+  Use it for spotlights, and MacbookFrame for the page's hero: the laptop leads, the window
+  is the lighter, second-level frame.
+*/
 export function WindowFrame({
   label,
+  screenshot,
+  aspect = "1512 / 982",
+  focus = "left top",
   children,
 }: {
   label: string;
-  children: ReactNode;
+  /** Path of an approved portal screenshot, e.g. "/images/screens/laptop/portal-surveys.png". */
+  screenshot?: string;
+  /** Shape of the screen area (CSS aspect-ratio). "1512 / 982" shows the whole screenshot. */
+  aspect?: string;
+  /** What stays in view when `aspect` crops the screenshot (CSS object-position). */
+  focus?: string;
+  children?: ReactNode;
 }) {
   return (
     <figure className="window" role="img" aria-label={label}>
@@ -71,7 +92,20 @@ export function WindowFrame({
         <i />
         <i />
       </div>
-      {children}
+      {screenshot ? (
+        <div className="window__screen" style={{ aspectRatio: aspect }}>
+          <Image
+            className="window__shot"
+            src={screenshot}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 55vw, 92vw"
+            style={{ objectPosition: focus }}
+          />
+        </div>
+      ) : (
+        children
+      )}
     </figure>
   );
 }
